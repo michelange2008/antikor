@@ -72,7 +72,7 @@
             <div>
                 <select
                     class="block mt-1 w-full bg-gray-200 rounded-md border-transparent focus:border-gray-500 focus:bg-white focus:ring-0"
-                    name="altype" id="altype" wire:model.change="altypeChoisi">
+                    name="altype" id="altype" wire:model.live.change="altypeChoisi">
                     <option hidden value="">Choisir un type d'aliment</option>
                     @foreach ($altypes as $altype)
                         <option class="py-2" value="{{ $altype->id }}">
@@ -84,7 +84,7 @@
             <div>
                 <select
                     class="block mt-1 w-full bg-gray-200 rounded-md border-transparent focus:border-gray-500 focus:bg-white focus:ring-0"
-                    name="aliment" id="aliment" wire:model.change="alimentChoisi">
+                    name="aliment" id="aliment" wire:model.live.change="alimentChoisi">
                     <option hidden value="">Choisir un aliment</option>
                     @foreach ($liste_aliments as $aliment)
                         <option class="py-3" value="{{ $aliment->id }}">

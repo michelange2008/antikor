@@ -25,7 +25,7 @@ class FormationForm extends Form
 
     #[validate('max:65000', message: "Ce nom est trop long")]
     public $contexte = '';
-    #[Validate('image|max:1024', message:"Il faut un fichier image de moins de 250 Ko")] // 1MB Max
+    #[Validate]
     public $icone;
     #[Validate('required', message: "Merci de définir une durée")]
     public $duree_id = '';
@@ -35,14 +35,17 @@ class FormationForm extends Form
     public $intervenant_id = '';
 
 
+    protected function rules(): array
+    {
+        return isset($this->formation) ? [] : ['icone' => 'required|image|max:1024'];
+    }
+
     public function setFormation(Formation $formation)
     {
         $this->formation = $formation;
-        $this->id = $formation->id;
         $this->name = $formation->name;
         $this->subname = $formation->subname;
         $this->contexte = $formation->contexte;
-        $this->icone = $formation->icone;
         $this->duree_id = $formation->duree_id;
         $this->stagiaire_id = $formation->stagiaire_id;
         $this->intervenant_id = $formation->intervenant_id;

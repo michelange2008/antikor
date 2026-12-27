@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Formations\FormationCreate;
 use App\Livewire\Formations\FormationIndex;
+use App\Livewire\Formations\FormationMainEdit;
 use App\Models\Formation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -59,5 +61,34 @@ class FormationAccessTest extends TestCase
             ->assertSee('Supprimer la formation')
             ->call('delete', $formation->id)->assertOk();
         $this->assertModelMissing($formation);
+    }
+
+    public function test_edit_keeps_the_existing_icon_and_renders_an_empty_programme(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole(Role::create(['name' => 'antikor']));
+        $this->actingAs($user);
+        $formation = $this->formation();
+
+        $this->get(route('formations.edit', $formation))
+            ->assertOk()->assertSee('wire:model.live.blur="form.name"', false);
+
+        Livewire::test(FormationMainEdit::class, ['formation' => $formation])
+            ->set('form.name', 'Formation modifiée')
+            ->assertHasNoErrors();
+
+        $this->assertSame('Formation modifiée', $formation->refresh()->name);
+        $this->assertSame('test.svg', $formation->icone);
+    }
+
+    public function test_creation_requires_an_icon(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole(Role::create(['name' => 'antikor']));
+        $this->actingAs($user);
+
+        Livewire::test(FormationCreate::class)
+            ->call('create')
+            ->assertHasErrors(['formation.icone' => 'required']);
     }
 }

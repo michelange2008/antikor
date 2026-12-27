@@ -40,18 +40,18 @@
                     @foreach ($programmedetails as $programmedetail)
                         @if ($programmedetail->programmesoustitre_id == $programmesoustitre->id)
                             <livewire:formations.programme-detail-edit id_item="{{ $programmedetail->id }}" :programmedetail="$programmedetail" :formation_id="$formation->id"
-                                :wire:key="'detail_'.$programmedetail->id">
+                                :wire:key="'detail_'.$programmedetail->id" />
                         @endif
                     @endforeach
 
-                    <livewire:formations.programme-detail-create id_item="{{ $programmedetail->id }}" :programmesoustitre_id="$programmesoustitre->id"
-                        :wire:key="'detail_create'.time()">
+                    <livewire:formations.programme-detail-create :programmesoustitre_id="$programmesoustitre->id"
+                        :wire:key="'detail_create_'.$programmesoustitre->id" />
 
                 </div>
             </div>
         @endforeach
 
-        <livewire:formations.programme-soustitre-create :id="'nouveau'" :programmesoustitre="$programmesoustitre" :formation_id="$formation->id" />
+        <livewire:formations.programme-soustitre-create :formation_id="$formation->id" />
 
     </div>
 

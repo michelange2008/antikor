@@ -23,5 +23,6 @@
         {{ $slot }}
       </main>
 
+        @livewireScriptConfig()
     </body>
 </html>

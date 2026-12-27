@@ -7,7 +7,7 @@
                 <input
                     class="block mt-1 w-12 bg-gray-100 rounded-md border-transparent focus:border-gray-500 focus:bg-white focus:ring-0"
                     type="number" name="nombreStagiaires" min="0" max="30" step="1"
-                    wire:model.blur="nombreStagiaires">
+                    wire:model.live.blur="nombreStagiaires">
             </label>
 
         </div>

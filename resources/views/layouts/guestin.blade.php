@@ -40,6 +40,7 @@
       </div>
       
 
+        @livewireScriptConfig()
     </body>
 
 </html>

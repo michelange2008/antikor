@@ -43,8 +43,8 @@ use App\Livewire\Users;
 
 Route::get('/', [FrontController::class, 'index'])->name('front.index');
 
-Route::get('/formations', FormationIndex::class)->name('formations.index');
-Route::get('/formations/{formation}', FormationShow::class)->name('formations.show');
+Route::livewire('/formations', FormationIndex::class)->name('formations.index');
+Route::livewire('/formations/{formation}', FormationShow::class)->name('formations.show');
 
 Route::get('/parasitisme', [FrontController::class, 'parasitisme'])->name('front.parasitisme');
 
@@ -53,14 +53,14 @@ Route::get('/antikor', [FrontController::class, 'antikor'])->name('front.antikor
 
 Route::get('/alim', [FrontController::class, 'alim'])->name('front.alim');
 Route::prefix('/oligovitamines')->group(function () {
-    Route::get('', Oligos::class)->name('oligos.outil');
+    Route::livewire('', Oligos::class)->name('oligos.outil');
     Route::get('/avertissement', [FrontController::class, 'avertissement'])->name('oligos.avertissement');
-    Route::get('/parametres', OligosParametres::class)
+    Route::livewire('/parametres', OligosParametres::class)
         ->middleware(['auth', 'role:antikor'])
         ->name('oligos.parametres');
-    Route::get('/dosages', Dosages::class)->name('oligos.dosages');
+    Route::livewire('/dosages', Dosages::class)->name('oligos.dosages');
 });
-Route::get('/macroéléments', Macros::class)->name('macros.outil');
+Route::livewire('/macroéléments', Macros::class)->name('macros.outil');
 
 
 
@@ -74,27 +74,27 @@ Route::prefix('/intranet')->middleware('auth', 'verified')->group(function () {
         Route::get('/aroma', [HomeController::class, 'aroma'])->name('aroma');
         Route::get('/visites', [HomeController::class, 'visites'])->name('visites');
         // Gestion des formations
-        Route::get('/formations/create', FormationCreate::class)->name('formations.create');
-        Route::get('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');
+        Route::livewire('/formations/create', FormationCreate::class)->name('formations.create');
+        Route::livewire('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');
 
-        Route::get('/produits', Produits::class)->name('produits');
-        Route::get('/preparations', Preparations::class)->name('preparations');
-        Route::get('/composition/{preparation_id}', Composition::class)->name('composition');
-        Route::get('/formations-produits', FormationsProduits::class)->name('formaproduits');
-        Route::get('formation-préparations', FormationsPreparations::class)->name('formapreparations');
+        Route::livewire('/produits', Produits::class)->name('produits');
+        Route::livewire('/preparations', Preparations::class)->name('preparations');
+        Route::livewire('/composition/{preparation_id}', Composition::class)->name('composition');
+        Route::livewire('/formations-produits', FormationsProduits::class)->name('formaproduits');
+        Route::livewire('formation-préparations', FormationsPreparations::class)->name('formapreparations');
 
         Route::get('/preparation/composition/{preparation}', [PhytoprepController::class, 'edit'])->name('composition.edit');
         Route::post('/preparation/composition/{preparation}', [PhytoprepController::class, 'update'])->name('composition.update');
     });
 
     Route::group(['middleware' => ['role:webmin']], function () {
-        Route::get('/utilisateurs', Users::class)->name('users');
-        Route::get('/roles', Roles::class)->name('roles');
-        Route::get('/permissions', Permissions::class)->name('permissions');
-        Route::get('/aliments', Aliments::class )->name('aliments');
-        Route::get('/rations', Rations::class )->name('rations');
-        Route::get('/types', TypesAliments::class );
-        Route::get('/stades', StadesRecoltes::class );
+        Route::livewire('/utilisateurs', Users::class)->name('users');
+        Route::livewire('/roles', Roles::class)->name('roles');
+        Route::livewire('/permissions', Permissions::class)->name('permissions');
+        Route::livewire('/aliments', Aliments::class )->name('aliments');
+        Route::livewire('/rations', Rations::class )->name('rations');
+        Route::livewire('/types', TypesAliments::class );
+        Route::livewire('/stades', StadesRecoltes::class );
     });
 });
 

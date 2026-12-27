@@ -28,7 +28,7 @@
                                             class="border-0 bg-transparent hover:bg-slate-100 focus:bg-slate-100 w-32 text-right sm:text-left"
                                             type="number" id="{{ $produit->id }}" name="{{ 'Q_' . $produit->id }}"
                                             wire:key = "{{ $produit->id }}"
-                                            wire:model.change = "liste_produits.{{$produit->id}}"
+                                            wire:model.live.change = "liste_produits.{{$produit->id}}"
                                             value="{{ $preparation->produits->where('id', $produit->id)->first()->pivot->quantite }}">
                                         <span
                                             class="sm:-ml-16 collapse sm:visible">{{ $produit->phytounite->abbreviation }}</span>
@@ -59,7 +59,7 @@
                                                 type="number" id="{{ $produit->id }}" min=0
                                                 name="{{ 'Q_' . $produit->id }}" value=0
                                                 wire:key = "{{ $produit->id }}"
-                                                wire:model.change.debouce.500ms = "liste_produits.{{$produit->id}}"
+                                                wire:model.live.change = "liste_produits.{{$produit->id}}"
                                                 >
                                                 <span class="sm:-ml-16">{{ $produit->phytounite->abbreviation }}</span>
                                         </div>

@@ -2,7 +2,7 @@
 
     <x-titres.titre icone="formations_light.svg">Nouvelle formation</x-titres.titre>
 
-    <form wire:submit="create"">
+    <form wire:submit="create">
 
         <x-forms.input-file name="Icone" :model="'formation.icone'" />
         <x-forms.input-text-save id="nom" name="Nom" :model="'formation.name'" />
