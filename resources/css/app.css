@@ -1,13 +1,56 @@
-@import '/node_modules/@fortawesome/fontawesome-free/css/all.min.css';
-@import '/public/repro/reproduction.css';
+@import "tailwindcss" source(none);
+@import "@fortawesome/fontawesome-free/css/all.min.css" layer(components);
+@import "./cycle-ovarien.css" layer(components);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@plugin "@tailwindcss/forms";
+@source "../views";
+@source "../js";
+@source "../../app";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views";
+
+/* Couleurs des types de produits et d'aliments provenant de la base. */
+@source inline("bg-{red,green,blue,lime,orange,slate,pink,violet,yellow,gray}-{300,700}");
+@source inline("text-{green,emerald,lime,yellow,violet,slate,amber,orange,sky,pink,stone}-800");
+@source inline("bg-{amber,teal,gray}-800");
+@source inline("{hover:bg,focus:ring}-{amber,teal,gray}-600");
+@source inline("{active:bg,active:ring}-{amber,teal,gray}-900");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-serif: Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+    --color-brique-100: #ffc6c3;
+    --color-brique-300: #f39995;
+    --color-brique-500: #ca615b;
+    --color-brique-700: #a2352f;
+    --color-brique-900: #75130e;
+    --color-bleu-100: #99aac3;
+    --color-bleu-300: #687fa0;
+    --color-bleu-500: #435e86;
+    --color-bleu-700: #26426b;
+    --color-bleu-900: #0f284d;
+    --color-vert-100: #c2fff3;
+    --color-vert-300: #96f3e1;
+    --color-vert-500: #10997e;
+    --color-vert-700: #057a63;
+    --color-vert-900: #00604d;
+}
+
+@layer base {
+    *, ::before, ::after, ::backdrop, ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    button:enabled, [role="button"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+}
 
 @layer components {
     .h1 {
-        @apply text-2xl sm:text-4xl
+        @apply text-2xl sm:text-4xl;
     }
     .h2 {
         @apply text-xl font-extrabold sm:text-2xl;
@@ -17,45 +60,44 @@
     }
     .btn {
         @apply inline-flex flex-row gap-0 sm:gap-2 justify-center items-center h-8 sm:h-auto
-        shadow-md rounded px-2 sm:px-3 sm:py-2 border border-transparent 
+        shadow-md rounded px-2 sm:px-3 sm:py-2 border border-transparent
         text-xs sm:text-base text-white hover:text-black active:text-white font-thin text-center truncate
         transition duration-150 ease-out hover:ease-in
-        focus:outline-none focus:ring-2 focus:ring-offset-2
-        sm:my-4 my-1 mr-1
+        focus:outline-hidden focus:ring-2 focus:ring-offset-2
+        sm:my-4 my-1 mr-1;
     }
 
     .btn-success {
-        @apply bg-vert-700 hover:bg-vert-500 focus:ring-vert-500 active:bg-vert-900  active:ring-vert-900
+        @apply bg-vert-700 hover:bg-vert-500 focus:ring-vert-500 active:bg-vert-900  active:ring-vert-900;
     }
     .btn-neutre {
-        @apply bg-gray-700 hover:bg-gray-500 focus:ring-gray-500 active:bg-gray-900  active:ring-gray-900
+        @apply bg-gray-700 hover:bg-gray-500 focus:ring-gray-500 active:bg-gray-900  active:ring-gray-900;
     }
     .titre {
-        @apply flex items-center gap-3 px-3 py-2 rounded h1 text-gray-100
+        @apply flex items-center gap-3 px-3 py-2 rounded text-2xl sm:text-4xl text-gray-100;
     }
     .titre-1 {
-        @apply flex items-end gap-2 px-3 py-2 rounded h2 text-white
+        @apply flex items-end gap-2 px-3 py-2 rounded text-xl font-extrabold sm:text-2xl text-white;
     }
     .input-form {
-        @apply block mt-1 w-full bg-gray-200 border-transparent focus:border-gray-500 
-        focus:bg-white focus:ring-0
+        @apply block mt-1 w-full bg-gray-200 border-transparent focus:border-gray-500
+        focus:bg-white focus:ring-0;
     }
     .equilibre {
-        @apply bg-vert-300 font-bold
+        @apply bg-vert-300 font-bold;
     }
     .toxicite {
-        @apply bg-brique-900 text-white
+        @apply bg-brique-900 text-white;
     }
     .carence {
-        @apply bg-brique-300
+        @apply bg-brique-300;
     }
     .subcarence {
-        @apply bg-amber-300
+        @apply bg-amber-300;
     }
     .notyetset {
-        @apply bg-gray-200
+        @apply bg-gray-200;
     }
 }
 
 [x-cloak] { display: none !important; }
-

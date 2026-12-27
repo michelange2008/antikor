@@ -4,7 +4,7 @@
     <div class="flex flex-col gap-2 sm:flex-row">
 
         @foreach ($msi as $atelier => $stades)
-            <div class="flex flex-col flex-grow lg:flex-row">
+            <div class="flex flex-col grow lg:flex-row">
 
                     <div class="flex flex-col m-2">
 

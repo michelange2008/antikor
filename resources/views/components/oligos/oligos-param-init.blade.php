@@ -2,7 +2,7 @@
     <h2 class="h2">Valeurs initiales</h2>
     <div class="flex flex-col gap-3 sm:flex-row">
 
-        <label class="block flex-grow my-1">
+        <label class="block grow my-1">
             <span class="text-gray-700">Atelier</span>
             <select class="block px-0.5 mt-0 w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-black"
                 name="ateliers" id="ateliers" wire:model='init.atelier' wire:change.debounce = "setParametre('init')">
@@ -18,7 +18,7 @@
             </select>
         </label>
 
-        <label class="block flex-grow my-1">
+        <label class="block grow my-1">
             <span class="text-gray-700">Stade</span>
 
             <select class="block px-0.5 mt-0 w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-black"
@@ -33,7 +33,7 @@
             </select>
         </label>
 
-        <label class="block flex-grow my-1">
+        <label class="block grow my-1">
             <span class="text-gray-700">Quantité de minéral distribué (g/j par animal)</span>
             <input
                 class="block px-0.5 mt-0 w-full text-center border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-black"

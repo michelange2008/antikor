@@ -12,7 +12,7 @@
 .aiguille {
   height: 65px;
   width: 15px;
-  background: url("../storage/img/reproduction/fleche.svg") no-repeat;
+  background: url("../../storage/app/public/img/reproduction/fleche.svg") no-repeat;
   background-size: contain;
   position: relative;
   top: 16%;

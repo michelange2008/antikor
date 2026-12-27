@@ -115,25 +115,25 @@
         </div>
 
 
-        <div id="mineral" class="my-3 lg:col-span-4 xl:col-span-5">
+        <div id="mineral" class="my-3 min-w-0 overflow-x-auto lg:col-span-4 xl:col-span-5">
             <h2 class="py-1 pl-2 bg-gray-300 text-vert-900 h3 lg:pl-0 lg:text-center">
                 6 - Saisir les valeurs du minéral
             </h2>
-            <table class="my-3 w-full border border-collapse table-auto">
+            <table class="my-3 w-full table-fixed border border-collapse max-sm:text-sm max-sm:wrap-anywhere sm:table-auto">
                 <thead class="p-2 text-gray-100 bg-gray-800">
                     <tr>
-                        <td class="px-1 py-3 border border-gray-800 sm:px-4 border-r-gray-200">
+                        <td class="max-sm:w-[37%] px-1 py-3 border border-gray-800 sm:px-4 border-r-gray-200">
                             <span class="hidden sm:inline">Oligo-éléments et vitamines (apports alimentaires /
                                 ajr)</span>
                             <span class="inline sm:hidden">Besoins</span>
                             <span class="ml-1 text-lg cursor-pointer" title="Plus d'informations"
                                 x-on:click="infosBesoins = true"><i class="fa fa-circle-info"></i></span>
                         </td>
-                        <td class="px-1 py-3 text-center border border-x-gray-200 border-y-gray-800">
-                            Minéral (mg/kg&nbspou&nbspppm)
+                        <td class="max-sm:w-[29%] px-1 py-3 text-center border border-x-gray-200 border-y-gray-800">
+                            Minéral (mg/kg ou ppm)
                         </td>
-                        <td class="px-1 py-3 text-center border border-gray-800 sm:px-2 border-l-200">
-                            Apports pour {{ $quantite }}&nbspg/j</br>(% couverture besoins )
+                        <td class="px-1 py-3 text-center border border-gray-800 sm:px-2 border-l-gray-200">
+                            Apports pour {{ $quantite }}&nbsp;g/j<br>(% des besoins)
                         </td>
                     </tr>
                 </thead>
@@ -143,7 +143,7 @@
                             <tr class="font-bold">
                                 @if ($type == 'vitamines')
                                     <td class="px-1 py-3 ml-1 border border-gray-800 text-brique-900 sm:px-2">
-                                        <div class="flex flex-row flex-nowrap">
+                                        <div class="flex flex-row flex-wrap sm:flex-nowrap">
                                             <a target="_blank" href="{{ url('storage/pdf/' . $element . '.pdf') }}"
                                                 title="Voir la fiche">
                                                 <i class="text-gray-400 hover:text-red-900 fa-solid fa-file-lines"></i>
@@ -151,11 +151,11 @@
                                             &nbsp;{{ ucfirst(__('oligos.' . $element)) }}
                                         </div>
                                         <span
-                                            class="text-sm sm:text-base text-nowrap">({{ $apports_alim[$element] }}&nbsp;/&nbsp;{{ $ajr_totaux[$element] }}&nbspUI/kg)</span>
+                                            class="text-sm sm:text-base sm:text-nowrap">({{ $apports_alim[$element] }} / {{ $ajr_totaux[$element] }}&nbsp;UI/kg)</span>
                                     </td>
                                 @else
                                     <td class="px-2 py-3 ml-1 border border-gray-800 sm:px-3 text-vert-900">
-                                        <div class="flex flex-row flex-nowrap">
+                                        <div class="flex flex-row flex-wrap sm:flex-nowrap">
                                             <a target="_blank" href="{{ url('storage/pdf/' . $element . '.pdf') }}"
                                                 title="Voir la fiche">
                                                 <i class="text-gray-400 hover:text-red-900 fa-solid fa-file-lines"></i>
@@ -163,12 +163,12 @@
                                             &nbsp;{{ ucfirst(__('oligos.' . $element)) }}
                                         </div>
                                         <span
-                                            class="text-sm sm:text-base text-nowrap">({{ $apports_alim[$element] }}&nbsp;/&nbsp;{{ $ajr_totaux[$element] }}&nbspmg/kg)</span>
+                                            class="text-sm sm:text-base sm:text-nowrap">({{ $apports_alim[$element] }} / {{ $ajr_totaux[$element] }}&nbsp;mg/kg)</span>
                                     </td>
                                 @endif
                                 <td class="px-1 py-3 text-center border border-gray-800 sm:px-2">
                                     <input id="{{ $element }}" name="{{ $element }}" type="number"
-                                        min="0" step="1" class="w-32 text-center"
+                                        min="0" step="1" class="w-full min-w-0 px-1 text-center sm:w-32 sm:px-3"
                                         wire:model="mineral.{{ $element }}" wire:change.debounce = "maj">
                                 </td>
                                 <td
@@ -189,7 +189,7 @@
                     @endforeach
                 </tbody>
             </table>
-            <div class="flex flex-row gap-4 justify-around px-2 py-4 mt-2 bg-gray-200">
+            <div class="flex flex-row flex-wrap gap-4 justify-around px-2 py-4 mt-2 bg-gray-200">
                 <div class="flex flex-row gap-1">
                     <div class="w-5 h-5 equilibre"></div>
                     Equilibre

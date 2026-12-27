@@ -1,100 +1,116 @@
 {
-  "../../../../srv/antikor/storage/app/public/img/reproduction/fleche.svg": {
-    "file": "assets/fleche-ddffe2de.svg",
-    "src": "../../../../srv/antikor/storage/app/public/img/reproduction/fleche.svg"
-  },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf": {
-    "file": "assets/fa-brands-400-5656d596.ttf",
+    "file": "assets/fa-brands-400-D1LuMI3I.ttf",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
-    "file": "assets/fa-brands-400-3a8924cd.woff2",
+    "file": "assets/fa-brands-400-D_cYUPeE.woff2",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.ttf": {
-    "file": "assets/fa-regular-400-5d02dc9b.ttf",
+    "file": "assets/fa-regular-400-DZaxPHgR.ttf",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.ttf"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2": {
-    "file": "assets/fa-regular-400-2bccecf0.woff2",
+    "file": "assets/fa-regular-400-BjRzuEpd.woff2",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.ttf": {
-    "file": "assets/fa-solid-900-fbbf06d7.ttf",
+    "file": "assets/fa-solid-900-D0aA9rwL.ttf",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.ttf"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
-    "file": "assets/fa-solid-900-9fc85f3a.woff2",
+    "file": "assets/fa-solid-900-CTAAxXor.woff2",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.ttf": {
-    "file": "assets/fa-v4compatibility-09663a36.ttf",
+    "file": "assets/fa-v4compatibility-CCth-dXg.ttf",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.ttf"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2": {
-    "file": "assets/fa-v4compatibility-4d4a2d7f.woff2",
+    "file": "assets/fa-v4compatibility-C9RhG_FT.woff2",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-e458bb08.css",
+    "file": "assets/app-D17Vnc4B.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
     "isEntry": true,
-    "src": "resources/css/app.css"
+    "assets": [
+      "assets/fa-brands-400-D_cYUPeE.woff2",
+      "assets/fa-brands-400-D1LuMI3I.ttf",
+      "assets/fa-regular-400-BjRzuEpd.woff2",
+      "assets/fa-regular-400-DZaxPHgR.ttf",
+      "assets/fa-solid-900-CTAAxXor.woff2",
+      "assets/fa-solid-900-D0aA9rwL.ttf",
+      "assets/fa-v4compatibility-C9RhG_FT.woff2",
+      "assets/fa-v4compatibility-CCth-dXg.ttf",
+      "assets/fleche-f9_GsawQ.svg"
+    ]
   },
   "resources/fonts/OFL.txt": {
-    "file": "assets/OFL-aeccbb3a.txt",
+    "file": "assets/OFL-BlWibTqH.txt",
     "src": "resources/fonts/OFL.txt"
   },
   "resources/fonts/SourceSansPro-Black.ttf": {
-    "file": "assets/SourceSansPro-Black-4377bd9f.ttf",
+    "file": "assets/SourceSansPro-Black-DPF0t9Xw.ttf",
     "src": "resources/fonts/SourceSansPro-Black.ttf"
   },
   "resources/fonts/SourceSansPro-BlackItalic.ttf": {
-    "file": "assets/SourceSansPro-BlackItalic-19b38cdd.ttf",
+    "file": "assets/SourceSansPro-BlackItalic-BLp_N8Vf.ttf",
     "src": "resources/fonts/SourceSansPro-BlackItalic.ttf"
   },
   "resources/fonts/SourceSansPro-Bold.ttf": {
-    "file": "assets/SourceSansPro-Bold-66f0aa8e.ttf",
+    "file": "assets/SourceSansPro-Bold-C9fjbyR0.ttf",
     "src": "resources/fonts/SourceSansPro-Bold.ttf"
   },
   "resources/fonts/SourceSansPro-BoldItalic.ttf": {
-    "file": "assets/SourceSansPro-BoldItalic-b221f229.ttf",
+    "file": "assets/SourceSansPro-BoldItalic-DT6y_Iu2.ttf",
     "src": "resources/fonts/SourceSansPro-BoldItalic.ttf"
   },
   "resources/fonts/SourceSansPro-ExtraLight.ttf": {
-    "file": "assets/SourceSansPro-ExtraLight-03df6c5e.ttf",
+    "file": "assets/SourceSansPro-ExtraLight-BHnmweqB.ttf",
     "src": "resources/fonts/SourceSansPro-ExtraLight.ttf"
   },
   "resources/fonts/SourceSansPro-ExtraLightItalic.ttf": {
-    "file": "assets/SourceSansPro-ExtraLightItalic-ab3017a6.ttf",
+    "file": "assets/SourceSansPro-ExtraLightItalic-BWu-ipPk.ttf",
     "src": "resources/fonts/SourceSansPro-ExtraLightItalic.ttf"
   },
   "resources/fonts/SourceSansPro-Italic.ttf": {
-    "file": "assets/SourceSansPro-Italic-7987a699.ttf",
+    "file": "assets/SourceSansPro-Italic-1-qhpU_7.ttf",
     "src": "resources/fonts/SourceSansPro-Italic.ttf"
   },
   "resources/fonts/SourceSansPro-Light.ttf": {
-    "file": "assets/SourceSansPro-Light-7a7c2fba.ttf",
+    "file": "assets/SourceSansPro-Light-dii79LTB.ttf",
     "src": "resources/fonts/SourceSansPro-Light.ttf"
   },
   "resources/fonts/SourceSansPro-LightItalic.ttf": {
-    "file": "assets/SourceSansPro-LightItalic-051f9de6.ttf",
+    "file": "assets/SourceSansPro-LightItalic-D2s7njYA.ttf",
     "src": "resources/fonts/SourceSansPro-LightItalic.ttf"
   },
   "resources/fonts/SourceSansPro-Regular.ttf": {
-    "file": "assets/SourceSansPro-Regular-e0acaced.ttf",
+    "file": "assets/SourceSansPro-Regular-DnewuEYK.ttf",
     "src": "resources/fonts/SourceSansPro-Regular.ttf"
   },
   "resources/fonts/SourceSansPro-SemiBold.ttf": {
-    "file": "assets/SourceSansPro-SemiBold-c263e461.ttf",
+    "file": "assets/SourceSansPro-SemiBold-BtVCw0rT.ttf",
     "src": "resources/fonts/SourceSansPro-SemiBold.ttf"
   },
   "resources/fonts/SourceSansPro-SemiBoldItalic.ttf": {
-    "file": "assets/SourceSansPro-SemiBoldItalic-3eb91dd0.ttf",
+    "file": "assets/SourceSansPro-SemiBoldItalic-CItuz3HX.ttf",
     "src": "resources/fonts/SourceSansPro-SemiBoldItalic.ttf"
   },
   "resources/js/app.js": {
-    "file": "assets/app-b7772a42.js",
-    "isEntry": true,
-    "src": "resources/js/app.js"
+    "file": "assets/app-o6TL7Gl8.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "storage/app/public/img/reproduction/fleche.svg": {
+    "file": "assets/fleche-f9_GsawQ.svg",
+    "src": "storage/app/public/img/reproduction/fleche.svg"
   }
 }

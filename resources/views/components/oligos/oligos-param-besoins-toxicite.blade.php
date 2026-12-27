@@ -5,7 +5,7 @@
             <h3 class="h3">{{ ucfirst($type) }}</h3>
             <div class="flex flex-col gap-3 py-1 sm:flex-row sm:flex-wrap">
                 @foreach ($oligovitamine as $element)
-                    <div class="flex-grow border border-slate-800">
+                    <div class="grow border border-slate-800">
                         <p class="p-3 text-lg font-bold text-white bg-slate-800">{{ ucfirst(__('oligos.'.$element)) }} </p>
                         <div class="p-3">
                             @foreach ($valeurs as $elt => $donnees)
@@ -15,7 +15,7 @@
                                             <span class="font-bold">{{ ucfirst(__('oligos.' . $intitule)) }}</span>
                                             <div class="flex flex-row ml-1">
                                             @foreach ($valeur as $nom => $detail)
-                                                    <label class="block flex-grow mx-1 my-1">
+                                                    <label class="block grow mx-1 my-1">
                                                         <span
                                                             class="text-gray-700">{{ ucfirst(__('oligos.' . $nom)) }}</span>
                                                         <input
