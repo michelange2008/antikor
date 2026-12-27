@@ -11,7 +11,9 @@ class FormationIndex extends Component
 
     function delete(Formation $formation)
     {
-        Formation::destroy($formation->id);
+        abort_unless(auth()->user()?->hasRole('antikor'), 403);
+
+        $formation->delete();
         $this->formations = Formation::all();
     }
     

@@ -3,11 +3,11 @@
     @foreach ($formations as $formation)
         <li
             class="flex relative flex-row justify-between px-2 py-5 my-5 bg-gray-200 shadow shadow-gray-400 hover:shadow-gray-700 hover:bg-gray-300">
-            @auth()
-                <div class="absolute top-1 right-1 text-gray-400 cursor-pointer hover:text-red-800" wire:click="delete({{ $formation->id }})" wire:confirm="Attention, tu vas supprimer une formation!">
+            @role('antikor')
+                <button type="button" aria-label="Supprimer la formation {{ $formation->name }}" class="absolute top-1 right-1 text-gray-400 cursor-pointer hover:text-red-800" wire:click="delete({{ $formation->id }})" wire:confirm="Attention, tu vas supprimer une formation!">
                     <i class="fa-solid fa-square-xmark"></i>
-                </div>
-            @endauth
+                </button>
+            @endrole
 
             <a class="block" href="{{ route($route, $formation) }}">
                 <div class="flex flex-row gap-3 justify-start items-start sm:gap-5 sm:items-center">

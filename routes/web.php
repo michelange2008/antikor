@@ -68,21 +68,22 @@ Route::get('/dashboard', function () {
 
 Route::prefix('/intranet')->middleware('auth', 'verified')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::get('/aroma', [HomeController::class, 'aroma'])->name('aroma');
-    Route::get('/visites', [HomeController::class, 'visites'])->name('visites');
-    // Gestion des formations
-    Route::get('/formations/create', FormationCreate::class)->name('formations.create');
-    Route::get('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');
+    Route::middleware('role:antikor')->group(function () {
+        Route::get('/aroma', [HomeController::class, 'aroma'])->name('aroma');
+        Route::get('/visites', [HomeController::class, 'visites'])->name('visites');
+        // Gestion des formations
+        Route::get('/formations/create', FormationCreate::class)->name('formations.create');
+        Route::get('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');
 
-    Route::get('/produits', Produits::class)->name('produits');
-    Route::get('/preparations', Preparations::class)->name('preparations');
-    Route::get('/composition/{preparation_id}', Composition::class)->name('composition');
-    Route::get('/formations-produits', FormationsProduits::class)->name('formaproduits');
-    Route::get('formation-préparations', FormationsPreparations::class)->name('formapreparations');
-    
-    Route::get('/preparation/composition/{preparation}', [PhytoprepController::class, 'edit'])->name('composition.edit');
-    Route::post('/preparation/composition/{preparation}', [PhytoprepController::class, 'update'])->name('composition.update');
+        Route::get('/produits', Produits::class)->name('produits');
+        Route::get('/preparations', Preparations::class)->name('preparations');
+        Route::get('/composition/{preparation_id}', Composition::class)->name('composition');
+        Route::get('/formations-produits', FormationsProduits::class)->name('formaproduits');
+        Route::get('formation-préparations', FormationsPreparations::class)->name('formapreparations');
 
+        Route::get('/preparation/composition/{preparation}', [PhytoprepController::class, 'edit'])->name('composition.edit');
+        Route::post('/preparation/composition/{preparation}', [PhytoprepController::class, 'update'])->name('composition.update');
+    });
 
     Route::group(['middleware' => ['role:webmin']], function () {
         Route::get('/utilisateurs', Users::class)->name('users');

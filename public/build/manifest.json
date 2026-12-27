@@ -1,4 +1,8 @@
 {
+  "../../../../srv/antikor/storage/app/public/img/reproduction/fleche.svg": {
+    "file": "assets/fleche-ddffe2de.svg",
+    "src": "../../../../srv/antikor/storage/app/public/img/reproduction/fleche.svg"
+  },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf": {
     "file": "assets/fa-brands-400-5656d596.ttf",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf"
@@ -89,12 +93,8 @@
     "src": "resources/fonts/SourceSansPro-SemiBoldItalic.ttf"
   },
   "resources/js/app.js": {
-    "file": "assets/app-ee3d683c.js",
+    "file": "assets/app-02525fe0.js",
     "isEntry": true,
     "src": "resources/js/app.js"
-  },
-  "storage/app/public/img/reproduction/fleche.svg": {
-    "file": "assets/fleche-ddffe2de.svg",
-    "src": "storage/app/public/img/reproduction/fleche.svg"
   }
 }
