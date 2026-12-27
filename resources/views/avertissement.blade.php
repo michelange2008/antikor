@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-titres.titre icone="warning.svg">Outil d'évaluation d'un minéral: avertissement</x-titres.titres>
+    <x-titres.titre icone="warning.svg">Outil d'évaluation d'un minéral: avertissement</x-titres.titre>
 
     <div class="p-8 my-4 text-teal-900 bg-gray-200 border shadow shadow-teal-900">
         <h2 class="h2">Oligoéléments et vitamines</h2>

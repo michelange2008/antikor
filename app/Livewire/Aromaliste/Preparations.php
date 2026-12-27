@@ -5,12 +5,15 @@ namespace App\Livewire\Aromaliste;
 use App\Models\Phytoprep;
 use App\Models\Phytotype;
 use Livewire\Attributes\Validate;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\On;
 
 class Preparations extends Component
 {
+    use RequiresAntikor;
+
     use WithFileUploads;
 
     public Phytoprep $preparation; // préparation en cours d'édition

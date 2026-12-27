@@ -2,6 +2,9 @@
     <div class="px-2 py-3 text-white bg-brique-700">
         <h2 class="h2">Choix d'un minéral et quantités à apporter</h2>
     </div>
+    @if (empty($liste_mineraux))
+        <p role="status" class="my-3">Aucun minéral n’est disponible dans le catalogue. Vous pouvez en ajouter un pour ce calcul.</p>
+    @endif
     <table class="my-2 w-full">
         <tr class="text-white bg-brique-900">
             <th rowspan="2" class="py-1 border border-b-0 border-gray-300">Nom du minéral</th>

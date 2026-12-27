@@ -2,13 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Formation;
-
-use App\View\Components\Titre;
-
 use App\Traits\LitJson;
-use Illuminate\Support\Facades\DB;
 
 class FrontController extends Controller
 {
@@ -16,11 +10,7 @@ class FrontController extends Controller
 
     public function index()
     {
-        $datas = $this->litJson("welcome");
-
-        return view('welcome', [
-            'datas' => $datas,
-        ]);
+        return view('welcome', ['datas' => $this->litJson('welcome')]);
     }
 
     public function parasitisme()
@@ -30,29 +20,24 @@ class FrontController extends Controller
 
     public function alim()
     {
-        return view('alim'); 
+        return view('alim');
     }
 
     public function reproduction()
     {
-        // $reproduction = config('links.reproduction');
-        // return redirect()->to($reproduction);
-
         return view('repro.cycle-ovarien');
     }
 
-    function antikor()
+    public function antikor()
     {
-        $datas = $this->litJson("antikor");
-        $equipe = config('antikor');
         return view('antikor.antikor-index', [
-            'datas' => $datas,
-            'equipe' => $equipe,
+            'datas' => $this->litJson('antikor'),
+            'equipe' => config('antikor'),
         ]);
     }
 
-    function avertissement()
+    public function avertissement()
     {
-        return view('avertissement')   ; 
+        return view('avertissement');
     }
 }

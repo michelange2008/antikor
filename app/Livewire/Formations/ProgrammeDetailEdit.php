@@ -3,10 +3,13 @@
 namespace App\Livewire\Formations;
 
 use App\Livewire\Formations\Forms\DetailForm;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class ProgrammeDetailEdit extends Component
 {
+    use RequiresAntikor;
+
     public DetailForm $detail;
 
     public $formation_id;

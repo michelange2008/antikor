@@ -4,9 +4,12 @@
     <x-titres.titre2 :class="'mb-5'">Modification de la composition</x-titres.titre2>
 
     <x-flash></x-flash>
-    <form action="{{ route('composition.update', $preparation) }}" method="POST"">
+    <form action="{{ route('composition.update', $preparation) }}" method="POST">
+        @if ($errors->any())
+            <p role="alert" class="my-2 text-brique-900">{{ $errors->first() }}</p>
+        @endif
+        <p class="my-2">Saisissez 0 pour retirer un produit.</p>
         @csrf
-        @method('POST')
         <div class="flex flex-row justify-between">
             <div>
                 <x-buttons.success-button><x-icones.save :collapse="true"/> Enregistrer</x-buttons.success-button>
@@ -42,7 +45,7 @@
                                     <td class="">
                                         <input
                                             class="border-0 bg-transparent hover:bg-slate-100 focus:bg-slate-100 w-32 text-right sm:text-left"
-                                            type="number" id="{{ $produit->id }}" name="{{ 'Q_' . $produit->id }}"
+                                            type="number" min="0" max="999999.99" step="0.01" required aria-label="Quantité de {{ $produit->name }}" id="{{ $produit->id }}" name="quantites[{{ $produit->id }}]"
                                             value="{{ $preparation->produits->where('id', $produit->id)->first()->pivot->quantite }}">
                                         <span
                                             class="sm:-ml-16 collapse sm:visible">{{ $produit->phytounite->abbreviation }}</span>
@@ -67,11 +70,11 @@
                                         {{ $produit->name }}
                                     </td>
                                     <td>
-                                        <div x-model="champs">
+                                        <div>
                                             <input
                                                 class="border-0 bg-transparent hover:bg-slate-100 focus:bg-slate-100 w-32 text-right sm:text-left"
-                                                type="number" id="{{ $produit->id }}" min=0
-                                                name="{{ 'Q_' . $produit->id }}" value=0>
+                                                type="number" min="0" max="999999.99" step="0.01" required aria-label="Quantité de {{ $produit->name }}" id="{{ $produit->id }}"
+                                                name="quantites[{{ $produit->id }}]" value=0>
                                             <span class="sm:-ml-16">{{ $produit->phytounite->abbreviation }}</span>
                                         </div>
                                     </td>

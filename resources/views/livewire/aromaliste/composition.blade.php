@@ -1,10 +1,16 @@
 <div>
     <div class="sticky top-0 z-20 p-3 bg-brique-900/80 text-white flex flex-row justify-between items-center">
         <p class="h3">{{ ucfirst($preparation->name) }}</p>
-        <i class="fa-regular fa-rectangle-xmark cursor-pointer text-xl" wire:click="closeEdit" title="Fermer cette fenêtre"></i>
+        <button type="button" wire:click="closeEdit" aria-label="Fermer la composition">
+            <i aria-hidden="true" class="fa-regular fa-rectangle-xmark text-xl"></i>
+        </button>
     </div>
 
     <form wire:submit.prevent class="p-3">
+        @if ($errors->any())
+            <p role="alert" class="my-2 text-brique-900">{{ $errors->first() }}</p>
+        @endif
+        <p class="my-2">Saisissez 0 pour retirer un produit.</p>
         <div class="flex flex-row justify-between">
         </div>
 
@@ -26,10 +32,10 @@
                                     <td class="">
                                         <input
                                             class="border-0 bg-transparent hover:bg-slate-100 focus:bg-slate-100 w-32 text-right sm:text-left"
-                                            type="number" id="{{ $produit->id }}" name="{{ 'Q_' . $produit->id }}"
+                                            type="number" min="0" max="999999.99" step="0.01" required aria-label="Quantité de {{ $produit->name }}" id="{{ $produit->id }}" name="quantites[{{ $produit->id }}]"
                                             wire:key = "{{ $produit->id }}"
                                             wire:model.live.change = "liste_produits.{{$produit->id}}"
-                                            value="{{ $preparation->produits->where('id', $produit->id)->first()->pivot->quantite }}">
+                                            >
                                         <span
                                             class="sm:-ml-16 collapse sm:visible">{{ $produit->phytounite->abbreviation }}</span>
                                     </td>
@@ -56,8 +62,8 @@
                                         <div>
                                             <input
                                                 class="border-0 bg-transparent hover:bg-slate-100 focus:bg-slate-100 w-32 text-right sm:text-left"
-                                                type="number" id="{{ $produit->id }}" min=0
-                                                name="{{ 'Q_' . $produit->id }}" value=0
+                                                type="number" min="0" max="999999.99" step="0.01" required aria-label="Quantité de {{ $produit->name }}" id="{{ $produit->id }}"
+                                                name="quantites[{{ $produit->id }}]"
                                                 wire:key = "{{ $produit->id }}"
                                                 wire:model.live.change = "liste_produits.{{$produit->id}}"
                                                 >

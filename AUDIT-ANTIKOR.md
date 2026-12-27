@@ -1,5 +1,50 @@
 # Audit technique du site Antikor
 
+## Suivi des corrections après la migration vers Laravel 13 et Livewire 4
+
+Les corrections ci-dessous sont appliquées dans le projet local. Le diagnostic historique à la fin de ce document décrit la version antérieure aux migrations.
+
+### Accès et données
+
+- **Comptes** — Les requêtes GET et POST sur `/register` renvoient 404. La création de comptes passe par `/intranet/utilisateurs` et exige le rôle `webmin`. Le compte et ses rôles sont enregistrés ensemble. Les comptes existants sont conservés.
+- **Gestion** — Les routes et les composants de gestion des formations, des préparations, des produits et des paramètres des oligoéléments contrôlent le rôle `antikor`. La liste publique vérifie le rôle côté serveur avant toute suppression. Le compte ordinaire conserve son profil. Aucune nouvelle obligation de validation par courriel n’a été imposée aux comptes existants.
+- **Compositions** — Le formulaire complet exige toutes les quantités. L’éditeur Livewire ne modifie que le produit sélectionné. Les deux utilisent la même validation et une transaction. Une valeur vide, négative, inconnue ou dépassant la précision de la colonne est refusée. Seule la valeur zéro retire le produit.
+- **Macroéléments** — Une installation vide affiche un message en l’absence de minéraux. Le stade de récolte est facultatif sur une création de table. L’initialisation importe les types, les stades, puis les 33 aliments. Elle refuse d’écraser des données existantes. La modification de la migration historique ne change pas le schéma des bases déjà créées.
+- **Exposition de fichiers** — Les liens `public/phpinfo.php` et `public/nextcloud` sont retirés, ainsi que les entrées « Nuage » du menu. Les cibles des liens restent intactes. Les 20 fichiers cartographiques temporaires ont été déplacés localement dans `storage/app/private/audit-antikor/`, hors du dépôt. Le lien local `public/storage` pointe désormais vers `../storage/app/public`.
+
+### Parcours et performances
+
+- La carte Phytothérapie ouvre la section correspondante de la présentation. Le contenu de la coopérative est accessible au clavier et sur écran tactile sans survol. L’accueil, les liens d’alimentation et les métadonnées des rubriques publiques sont précisés.
+- La fiche sur le parasitisme est disponible en texte en plus de l’image, à partir de la fiche existante. Il ne s’agit pas d’une révision vétérinaire.
+- Le tableau de bord redirige vers l’intranet, qui propose les raccourcis adaptés aux rôles. La page provisoire des visites est retirée.
+- Les formations chargent leurs espèces et durées en trois requêtes au total. Les liens précédent et suivant tolèrent les trous dans les identifiants.
+- Le suivi Matomo utilise une seule initialisation et l’événement Livewire de navigation. Les pages de connexion et d’intranet sont exclues du comptage des vues. Les paramètres de requête sont omis de l’URL transmise par ce code.
+- Les fichiers JSON sont lus dans le stockage de l’application. Un fichier manquant ou un JSON invalide est signalé dans les journaux et donne une réponse 503.
+
+### Contrôles effectués
+
+| Contrôle | Résultat local |
+| --- | --- |
+| PHPUnit, PHP 8.5.9 et SQLite en mémoire | 48 tests et 211 assertions réussis |
+| Compilation Vite et optimisation Laravel en copie isolée | Réussies |
+| Initialisation SQLite sur une base neuve | 33 aliments, dont des lignes sans stade. Deuxième initialisation refusée |
+| Catalogue avec une puis six formations | 3 puis 3 requêtes, contre 3 puis 13 avec le chargement précédent |
+| Chrome sur une copie de test | Accueil, ancre Phytothérapie, calculateur, parasitisme, catalogue, fiche de formation, connexion et gestion |
+| Enregistrement d’une quantité | La saisie de 2,25 dans Livewire est retrouvée dans le formulaire après rechargement |
+| Matomo avec réseau externe bloqué | 1 commande de vue au chargement, 1 supplémentaire après navigation Livewire, 0 sur la connexion. La réception chez Matomo n’a pas été testée |
+
+### Déploiement de ces corrections
+
+Utiliser le flux Git habituel en incluant les suppressions et les nouveaux fichiers sous `public/build`. Sur le serveur, récupérer le commit puis exécuter `php artisan optimize` pour reconstruire les caches. Les dépendances restent inchangées.
+
+**Ne pas lancer de peuplement sur l’hébergement existant.** Aucune nouvelle migration n’est nécessaire pour ces corrections. En cas de doute sur la colonne `aliments.alstade_id`, vérifier sa nullabilité dans le schéma réel avant de modifier des aliments sans stade.
+
+Vérifier après déploiement que le compte administrateur possède le rôle `webmin`, que le stockage public pointe vers celui de l’hébergement et que le serveur ne sert pas les anciens liens par un alias externe à Laravel. Les essais locaux ne couvrent pas le serveur HTTP distant, son moteur de base de données ni la réception de statistiques.
+
+---
+
+## Diagnostic initial conservé pour comparaison
+
 **Priorité immédiate** — Corriger les autorisations de suppression et mettre à jour Livewire. Avant de rouvrir les fonctions de gestion, vérifier les droits avec un visiteur, un compte ordinaire et un responsable habilité.
 
 ## Périmètre et méthode

@@ -4,10 +4,13 @@ namespace App\Livewire\Formations;
 
 use App\Livewire\Formations\Forms\SoustitreForm;
 use App\Models\Programmesoustitre;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class ProgrammeSoustitreEdit extends Component
 {
+    use RequiresAntikor;
+
     public SoustitreForm $soustitre;
 
     public $formation_id;

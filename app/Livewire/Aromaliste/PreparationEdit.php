@@ -5,11 +5,14 @@ namespace App\Livewire\Aromaliste;
 use App\Models\Phytoprep;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class PreparationEdit extends Component
 {
+    use RequiresAntikor;
+
     use WithFileUploads;
 
     public Phytoprep $preparation; // préparation en cours d'édition
@@ -25,9 +28,9 @@ class PreparationEdit extends Component
     public $icone; // Icone de la préparation
     public $icone_name = "default.svg"; // Nom par défaut de l'icone
     
-    public function mount()
+    public function mount($preparation_id)
     {
-        $this->preparation = Phytoprep::find(1);    
+        $this->preparation = Phytoprep::findOrFail($preparation_id);
     }
 
     #[On('preparation_edited')]

@@ -13,7 +13,7 @@
                 <div class="flex flex-row gap-3 justify-start items-start sm:gap-5 sm:items-center">
 
                     <img class="w-10 max-h-16 lg:w-12" src="{{ url('storage/img/icones/' . $formation->icone) }}"
-                        alt="{{ $formation->icone }}">
+                        alt="">
 
                     <div class="flex flex-col">
                         <p class="font-semibold text-md sm:text-base md:text-lg lg:text-xl">{{ $formation->name }}
@@ -25,7 +25,7 @@
                         <div class="block justify-start sm:hidden">
                             <x-liste-especes :especes="$formation->especes"></x-liste-especes>
                         </div>
-                        <p class="text-sm md:text-base lg:text:lg">{{ $formation->duree->nom }}
+                        <p class="text-sm md:text-base lg:text-lg">{{ $formation->duree->nom }}
                         </p>
                     </div>
 

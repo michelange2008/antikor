@@ -6,11 +6,14 @@ use App\Models\Phytoproduit;
 use App\Models\Phytotype;
 use App\Models\Phytounite;
 use Livewire\Attributes\Validate;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Produits extends Component
 {
+    use RequiresAntikor;
+
     use WithPagination;
 
     public Phytoproduit $produit;

@@ -64,15 +64,12 @@ Route::livewire('/macroéléments', Macros::class)->name('macros.outil');
 
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::redirect('/dashboard', '/intranet/home')->name('dashboard');
 
 Route::prefix('/intranet')->middleware('auth', 'verified')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::middleware('role:antikor')->group(function () {
         Route::get('/aroma', [HomeController::class, 'aroma'])->name('aroma');
-        Route::get('/visites', [HomeController::class, 'visites'])->name('visites');
         // Gestion des formations
         Route::livewire('/formations/create', FormationCreate::class)->name('formations.create');
         Route::livewire('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');

@@ -34,7 +34,7 @@ class Aliments extends Component
 
     function mount()
     {
-        $this->liste_aliments = Aliment::all();
+        $this->liste_aliments = Aliment::with(['altype', 'alstade'])->get();
         $this->altypes = Altype::all();
         $this->alstades = Alstade::all();
         $this->link_root = config('aliments.link_root');
@@ -42,7 +42,7 @@ class Aliments extends Component
 
     function create()
     {
-        $this->validate(); 
+        $this->validate();
         $this->alstade_id = ($this->alstade_id == '') ? null : $this->alstade_id;
         $this->Ptot = ($this->Ptot == '') ? null : $this->Ptot;
         $this->Catot = ($this->Catot == '') ? null : $this->Catot;
@@ -50,7 +50,7 @@ class Aliments extends Component
             $this->only(['altype_id', 'nom', 'alstade_id', 'MS', 'Ptot', 'P', 'Catot', 'Ca'])
         );
         $this->openModal = false;
-        $this->liste_aliments = Aliment::all();
+        $this->liste_aliments = Aliment::with(['altype', 'alstade'])->get();
         $this->raz();
     }
 
@@ -58,31 +58,31 @@ class Aliments extends Component
     {
         $this->aliment= Aliment::find($aliment_id);
         $this->editModal = $aliment_id;
-        $this->altype_id = $this->aliment->altype_id;    
-        $this->nom = $this->aliment->nom;    
-        $this->alstade_id = $this->aliment->alstade_id;    
-        $this->MS = $this->aliment->MS;    
-        $this->Ptot = $this->aliment->Ptot;    
-        $this->P = $this->aliment->P;    
-        $this->Catot = $this->aliment->Catot;    
-        $this->Ca = $this->aliment->Ca;    
+        $this->altype_id = $this->aliment->altype_id;
+        $this->nom = $this->aliment->nom;
+        $this->alstade_id = $this->aliment->alstade_id;
+        $this->MS = $this->aliment->MS;
+        $this->Ptot = $this->aliment->Ptot;
+        $this->P = $this->aliment->P;
+        $this->Catot = $this->aliment->Catot;
+        $this->Ca = $this->aliment->Ca;
     }
 
     function store()
     {
-        $this->validate(); 
+        $this->validate();
         Aliment::where('id', $this->aliment->id)
             ->update([
                 'altype_id' => $this->altype_id,
                 'nom' => $this->nom,
-                'alstade_id' => $this->alstade_id,
+                'alstade_id' => $this->alstade_id ?: null,
                 'MS' => $this->MS,
                 'Ptot' => $this->Ptot,
                 'P' => $this->P,
                 'Catot' => $this->Catot,
                 "Ca" => $this->Ca,
-            ]);   
-        $this->liste_aliments = Aliment::all();
+            ]);
+        $this->liste_aliments = Aliment::with(['altype', 'alstade'])->get();
         $this->editModal = 0;
         $this->raz();
     }
@@ -97,14 +97,14 @@ class Aliments extends Component
         $this->P = '';
         $this->Catot = '';
         $this->Ca = '';
-       
+
     }
 
     function delete($aliment_id)
     {
 
-        Aliment::destroy($aliment_id);    
-        $this->liste_aliments = Aliment::all();
+        Aliment::destroy($aliment_id);
+        $this->liste_aliments = Aliment::with(['altype', 'alstade'])->get();
     }
 
     function render()

@@ -7,10 +7,13 @@ use App\Models\Objectifpedago;
 use App\Models\Programmedetail;
 use App\Models\Programmesoustitre;
 use Livewire\Attributes\On;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class FormationEdit extends Component
 {
+    use RequiresAntikor;
+
     public Formation $formation;
     protected $programmesoustitres;
     protected $programmedetails;

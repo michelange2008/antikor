@@ -7,10 +7,13 @@ use App\Models\Phytoprep;
 use App\Models\Phytotype;
 use App\Traits\CalculQttProduits;
 use Illuminate\Database\Eloquent\Collection;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class FormationsProduits extends Component
 {
+    use RequiresAntikor;
+
     use CalculQttProduits;
 
     public Collection $formations;

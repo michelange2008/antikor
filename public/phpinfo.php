@@ -1,1 +1,0 @@
-/srv/phpinfo/phpinfo.php

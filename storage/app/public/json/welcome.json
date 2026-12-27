@@ -22,7 +22,8 @@
     "phy" : {
         "img" : "achillee.jpg",
         "texte" : "Phytothérapie",
-        "url" : "front.index"
+        "url" : "front.antikor",
+        "ancre" : "phyto"
     },
     "par" : {
         "img" : "parasitisme.jpg",

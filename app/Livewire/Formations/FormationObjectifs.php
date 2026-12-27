@@ -4,10 +4,13 @@ namespace App\Livewire\Formations;
 
 use App\Models\Objectifpedago;
 use Livewire\Attributes\Rule;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class FormationObjectifs extends Component
 {
+    use RequiresAntikor;
+
     public Objectifpedago $objectif;
 
     #[Rule('required|max:191', message: "Ce champs doit être rempli")]

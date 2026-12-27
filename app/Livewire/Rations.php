@@ -22,7 +22,7 @@ class Rations extends Component
 
     function mount()
     {
-        $this->liste_aliments = Aliment::all();
+        $this->liste_aliments = Aliment::with('alstade')->get();
         $altypesUsed = Aliment::pluck('altype_id')->unique();
         $this->altypes = Altype::whereIn('id', $altypesUsed)->get();
         $this->calculRationTotale();
@@ -32,9 +32,9 @@ class Rations extends Component
     function updated()
     {
         if ($this->altypeChoisi == 0) {
-            $this->liste_aliments = Aliment::all();
+            $this->liste_aliments = Aliment::with('alstade')->get();
         } else {
-            $this->liste_aliments = Aliment::where('altype_id', $this->altypeChoisi)->get();
+            $this->liste_aliments = Aliment::with('alstade')->where('altype_id', $this->altypeChoisi)->get();
         }
     }
 
@@ -65,7 +65,7 @@ class Rations extends Component
         $this->altypeChoisi = 0;
         $this->alimentChoisi = 0;
         $this->qtt = 0;
-        $this->liste_aliments = Aliment::all();
+        $this->liste_aliments = Aliment::with('alstade')->get();
         $this->calculRationTotale();
         $this->aliment = [];
     }

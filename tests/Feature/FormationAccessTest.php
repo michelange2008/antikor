@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Aromaliste\Produits;
 use App\Livewire\Formations\FormationCreate;
 use App\Livewire\Formations\FormationIndex;
 use App\Livewire\Formations\FormationMainEdit;
@@ -43,6 +44,8 @@ class FormationAccessTest extends TestCase
         $this->actingAs(User::factory()->create());
         $this->get(route('formations.create'))->assertForbidden();
         $this->get(route('produits'))->assertForbidden();
+        Livewire::test(Produits::class)->assertForbidden();
+        Livewire::test(FormationCreate::class)->assertForbidden();
         $formation = $this->formation();
         Livewire::test(FormationIndex::class)
             ->assertDontSee('Supprimer la formation')
@@ -90,5 +93,20 @@ class FormationAccessTest extends TestCase
         Livewire::test(FormationCreate::class)
             ->call('create')
             ->assertHasErrors(['formation.icone' => 'required']);
+    }
+
+    public function test_catalogue_loads_relations_in_three_queries_even_with_multiple_formations(): void
+    {
+        $formation = $this->formation();
+        $formation->replicate()->save();
+        $formation->replicate()->save();
+        DB::enableQueryLog();
+        $this->get(route('formations.index'))->assertOk();
+        $queries = DB::getQueryLog();
+        DB::disableQueryLog();
+
+        $this->assertCount(3, array_filter($queries, fn ($query) =>
+            preg_match('/from ["`]*(formations|especes|durees)["`]*\b/i', $query['query'])
+        ));
     }
 }

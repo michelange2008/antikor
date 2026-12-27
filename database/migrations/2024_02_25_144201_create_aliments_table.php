@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom', 191);
             $table->foreignId('altype_id')->constrained()->onUpdate('cascade')->onDelete('cascade');
-            $table->foreignId('alstade_id')->constrained()->onUpdate('cascade')->onDelete('cascade')->nullable();
+            $table->foreignId('alstade_id')->nullable()->constrained()->onUpdate('cascade')->onDelete('cascade');
             $table->decimal('MS', 4, 1);
             $table->decimal('Ptot', 4, 1)->nullable(); // phosphore total
             $table->decimal('P', 4, 1); // phosphore absorbable

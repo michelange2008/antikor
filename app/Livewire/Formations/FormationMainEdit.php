@@ -11,10 +11,13 @@ use App\Models\Intervenant;
 use App\Models\Modalite;
 use App\Models\Pedagogie;
 use App\Models\Stagiaire;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class FormationMainEdit extends Component
 {
+    use RequiresAntikor;
+
     public FormationForm $form;
     public $objectifpedago;
     public $durees;

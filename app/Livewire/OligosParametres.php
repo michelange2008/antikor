@@ -3,11 +3,14 @@
 namespace App\Livewire;
 
 use Illuminate\Support\Facades\Config;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Winter\LaravelConfigWriter\ArrayFile;
 
 class OligosParametres extends Component
 {
+    use RequiresAntikor;
+
     public $oligovitamines;
     public $valeurs;
     public $especes;

@@ -5,10 +5,13 @@ namespace App\Livewire\Formations;
 use App\Models\Objectifpedago;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Rule;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 
 class FormationObjectifCreate extends Component
 {
+    use RequiresAntikor;
+
     public Objectifpedago $objectif;
     public $formation_id;
 

@@ -5,13 +5,13 @@
         <div class="flex">
             @hasrole('antikor')
                 <div class="flex items-center shrink-0">
-                    <a href="{{ route('home') }}">
+                    <a href="{{ route('home') }}" aria-label="Accueil intranet">
                         <img class="ml-2 h-10" src="{{ url('storage/img/icone_AVER.svg') }}" alt="">
                     </a>
                 </div>
             @else
                 <div class="flex items-center shrink-0">
-                    <a href="{{ url("https://fevec.fr ")}}" target="_blank" title="Site de la FEVEC">
+                    <a href="https://fevec.fr" target="_blank" rel="noopener" title="Site de la FEVEC">
                         <img class="h-12" src="{{ url('storage/img/logo_fevec.png') }}" alt="">
                     </a>
                     <a href="{{ route('front.index') }}" title="Retour à l'accueil">
@@ -35,21 +35,18 @@
                         ['name' => 'formapreparations', 'route' => 'formapreparations'],
                         ['name' => 'formaproduits', 'route' => 'formaproduits'],
                     ]"></x-dropdown-perso>
-                    {{-- <x-nav-link :href="route('visites')" :active="request()->routeIs('visites')">
-                        {{ ucfirst(__('menu.visites')) }}
-                    </x-nav-link> --}}
                 @endrole
 
                 @unlessrole('antikor')
-                <x-nav-link href="/antikor" wire:navigate :active="request()->routeIs('front.antikor')">
+                <x-nav-link :href="route('front.antikor')" wire:navigate :active="request()->routeIs('front.antikor')">
                     {{ ucfirst(__('menu.who')) }}
                 </x-nav-link>
                 @endunlessrole
-                <x-nav-link href="/formations" :active="request()->routeIs('formations.index')">
+                <x-nav-link :href="route('formations.index')" :active="request()->routeIs('formations.index')">
                     {{ ucfirst(__('menu.formations')) }}
                 </x-nav-link>
 
-                <x-nav-link href="/alim" :active="request()->routeIs('formations.alim')">
+                <x-nav-link :href="route('front.alim')" :active="request()->routeIs('front.alim')">
                     {{ ucfirst(__('menu.alim')) }}
                 </x-nav-link>
                 
@@ -62,11 +59,6 @@
                     {{ ucfirst(__('menu.repro')) }}
                 </x-nav-link>
 
-                @haspermission('nuage')
-                    <x-nav-link :href="config('links.nextcloud')">
-                        Nuage
-                    </x-nav-link>
-                @endhaspermission
                 @role('webmin')
                     <x-dropdown-perso id='admin' :haut="'admin'" :bas="[
                         ['name' => 'users', 'route' => 'users'],
@@ -158,10 +150,6 @@
                     {{ ucfirst(__('menu.aromaliste')) }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :class="'ml-2'" href="#" :active="request()->routeIs('visites')">
-                    {{ ucfirst(__('menu.aromaliste')) }}
-                </x-responsive-nav-link>
-
                 <x-responsive-nav-link :class="'ml-2'" :href="route('produits')" :active="request()->routeIs('produits')">
                     {{ ucfirst(__('menu.produits')) }}
                 </x-responsive-nav-link>
@@ -191,11 +179,6 @@
                 {{ ucfirst(__('menu.repro')) }}
             </x-responsive-nav-link>
 
-            @haspermission('nuage')
-                <x-responsive-nav-link :class="'font-bold'" :href="config('links.nextcloud')">
-                    Nuage
-                </x-responsive-nav-link>
-            @endhaspermission
         </div>
 
         <!-- Responsive Settings Options -->

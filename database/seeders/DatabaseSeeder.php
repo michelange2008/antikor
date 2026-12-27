@@ -2,45 +2,41 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-
-use App\Models\Objectifpedago;
-use App\Models\Phytoproduit;
-use App\Models\Programmesoustitre;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        $this->call([
-            // DocumentSeeder::class,
-            // DureeSeeder::class,
-            // IntervenantSeeder::class,
-            // ModaliteSeeder::class,
-            // PedagogieSeeder::class,
-            // StagiaireSeeder::class,
-            // EspecesTableSeeder::class,
-            // FormationsTableSeeder::class,
-            // EspecesFormationsTableSeeder::class,
-            // PhytotypesTableSeeder::class,
-            // PhytounitesTableSeeder::class,
-            // PhytoproduitsTableSeeder::class,
-            // PhytoprepsTableSeeder::class,
-            // PhytoprepPhytoproduitTableSeeder::class,
-            // FormationPhytoprepTableSeeder::class,
-            // FormationModaliteSeeder::class,
-            // FormationPedagogieSeeder::class,
-            // DocumentFormationSeeder::class,
-            // ObjectifpedagoSeeder::class,
-            // ProgrammesoustitreSeeder::class,
-            // ProgrammedetailSeeder::class,
-            // AltypeSeeder::class,
-            // AlstadeSeeder::class,
-            AlimentSeeder::class,
-        ]);
+        DB::transaction(function () {
+            // Les identifiants des trois fichiers forment un seul référentiel.
+            foreach (['altypes', 'alstades', 'aliments'] as $table) {
+                if (DB::table($table)->exists()) {
+                    throw new RuntimeException("Import annulé : la table {$table} contient déjà des données.");
+                }
+            }
+
+            foreach (['altypes', 'alstades', 'aliments'] as $table) {
+                $file = fopen(database_path("seeders/csvs/{$table}.csv"), 'r');
+                try {
+                    $columns = fgetcsv($file, separator: ';', escape: '');
+                    while (($values = fgetcsv($file, separator: ';', escape: '')) !== false) {
+                        if ($values === [null]) {
+                            continue;
+                        }
+                        $row = array_combine($columns, $values);
+                        unset($row['created_at'], $row['updated_at']);
+                        DB::table($table)->insert(array_map(
+                            fn ($value) => $value === 'NULL' ? null : $value,
+                            $row
+                        ));
+                    }
+                } finally {
+                    fclose($file);
+                }
+            }
+        });
     }
 }

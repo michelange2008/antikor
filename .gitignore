@@ -22,3 +22,7 @@ Homestead.json
 /.vagrant
 .phpunit.result.cache
 /zpoubelle
+/storage/app/private/audit-antikor/
+/storage/app/public/img/icones/.xdp-*
+/public/phpinfo.php
+/public/nextcloud

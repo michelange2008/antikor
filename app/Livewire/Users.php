@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 use Illuminate\Validation\Rules;
@@ -22,9 +23,22 @@ class Users extends Component
 
     public $updateMode = false;
 
+    public function boot(): void
+    {
+        abort_unless(auth()->user()?->hasRole('webmin'), 403);
+    }
+
+    protected function roleRules(): array
+    {
+        return [
+            'rolesUser' => ['array'],
+            'rolesUser.*' => ['integer', 'distinct', 'exists:roles,id'],
+        ];
+    }
+
     function mount()
     {
-        $this->users = User::all();    
+        $this->users = User::with('roles')->get();
         $this->roles = Role::all();
     }
 
@@ -36,40 +50,42 @@ class Users extends Component
         $this->email = $user->email;
         $this->rolesUser = $user->roles->pluck('id')->toArray();
     }
-    
+
     function create()
     {
         $this->validate([
+            ...$this->roleRules(),
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
-        $newUser = new User();
-        $newUser->name = $this->name;
-        $newUser->email = $this->email;
-        $newUser->password = Hash::make($this->password);
-        $newUser->save();
-        $roles = Role::find($this->rolesUser);
-        $newUser->roles()->attach($roles);    
+        DB::transaction(function () {
+            $user = User::create([
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
+            ]);
+            $user->roles()->sync($this->rolesUser);
+        });
         $this->maj();
     }
 
     function update()
     {
         $this->validate([
+            ...$this->roleRules(),
             'name' => ['required', 'string', 'max:255'],
         ]);
-        User::where('id', $this->user->id)
-            ->update(['name' => $this->name]); 
-
-        $this->user->roles()->sync($this->rolesUser);
-        
+        DB::transaction(function () {
+            $this->user->update(['name' => $this->name]);
+            $this->user->roles()->sync($this->rolesUser);
+        });
         $this->maj();
     }
 
     function cancel()
     {
-        $this->maj();    
+        $this->maj();
     }
 
     function delete($user_id)
@@ -85,16 +101,17 @@ class Users extends Component
         } else {
             array_push($this->rolesUser, $id);
         }
-            
+
     }
 
     function maj()
     {
+        $this->reset('password', 'password_confirmation');
         $this->name='';
         $this->email = '';
         $this->updateMode = false;
-        $this->rolesUser = [];    
-        $this->users = User::all();
+        $this->rolesUser = [];
+        $this->users = User::with('roles')->get();
     }
 
     public function render()

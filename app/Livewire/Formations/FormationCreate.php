@@ -10,11 +10,14 @@ use App\Models\Intervenant;
 use App\Models\Modalite;
 use App\Models\Pedagogie;
 use App\Models\Stagiaire;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class FormationCreate extends Component
 {
+    use RequiresAntikor;
+
     use WithFileUploads;
     
     public FormationForm $formation;

@@ -16,8 +16,8 @@ class FormationShow extends Component
     function mount()
     {
         $idFormation = $this->formation->id;
-        $this->nextFormation = Formation::find($idFormation + 1);
-        $this->previousFormation = Formation::find($idFormation - 1);
+        $this->nextFormation = Formation::where('id', '>', $idFormation)->orderBy('id')->first();
+        $this->previousFormation = Formation::where('id', '<', $idFormation)->orderByDesc('id')->first();
         $this->programme = DB::table('programmesoustitres')
             ->where('formations.id', $idFormation)
             ->join('formations', 'formations.id', 'programmesoustitres.formation_id')

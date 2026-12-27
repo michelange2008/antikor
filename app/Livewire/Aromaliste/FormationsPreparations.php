@@ -5,11 +5,14 @@ namespace App\Livewire\Aromaliste;
 use App\Models\Formation;
 use App\Models\Phytoprep;
 use Illuminate\Database\Eloquent\Collection;
+use App\Traits\RequiresAntikor;
 use Livewire\Component;
 use Livewire\Features\SupportFormObjects\Form;
 
 class FormationsPreparations extends Component
 {
+    use RequiresAntikor;
+
     public Collection $formations;
     public Collection $preparations;
     public Formation $formation;

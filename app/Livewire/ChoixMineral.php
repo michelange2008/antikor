@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\Aliment;
-use App\Models\Altype;
 use Livewire\Component;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
@@ -46,8 +45,7 @@ class ChoixMineral extends Component
     public function chercheMineral()
     {
         $this->liste_mineraux = [];
-        $mineral_id = Altype::where('nom', 'minéral')->first();
-        $mineraux = Aliment::where('altype_id', $mineral_id->id)->get();   
+        $mineraux = Aliment::whereHas('altype', fn ($query) => $query->where('nom', 'minéral'))->get();
         // Ajoute à la liste_mineraux la différence entre le rapport Ca/P à amener et celui de chaque minéral
         foreach ($mineraux as $mineral) {
             $this->liste_mineraux[] = $this->peupleMineral($mineral->nom, $mineral->P, $mineral->Ca, $mineral->link, false);

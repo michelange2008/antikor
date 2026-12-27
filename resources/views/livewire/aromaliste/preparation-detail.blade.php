@@ -78,14 +78,14 @@
         <div class="fixed left-0 z-50 top-20 p-5 w-full bg-orange-200 lg:w-1/2 lg:left-1/4" x-cloak x-show="editPrep"
             x-transition x-cloak @click.outside="editPrep = false">
 
-            <livewire:aromaliste.preparation-edit :preparation_id="$preparation->id" />
+            <livewire:aromaliste.preparation-edit :wire:key="'edit-'.$preparation->id" :preparation_id="$preparation->id" />
 
         </div>
 
         <div class="fixed z-50 top-20 w-full left-0 md:w-1/2 md:left-1/4 lg:w-1/2 lg:left-auto lg:right-20 h-screen bg-white overflow-scroll"
             x-show="showComposition">
 
-            <livewire:aromaliste.composition :preparation_id="$preparation->id" />
+            <livewire:aromaliste.composition :wire:key="'composition-'.$preparation->id" :preparation_id="$preparation->id" />
         </div>
 
     @endisset

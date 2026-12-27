@@ -7,22 +7,17 @@ use Livewire\Component;
 
 class FormationIndex extends Component
 {
-    public $formations;
-
-    function delete(Formation $formation)
+    public function delete(Formation $formation): void
     {
         abort_unless(auth()->user()?->hasRole('antikor'), 403);
 
         $formation->delete();
-        $this->formations = Formation::all();
     }
-    
-    function mount()
-    {
-        $this->formations = Formation::all();    
-    }
+
     public function render()
     {
-        return view('livewire.formations.formation-index');
+        return view('livewire.formations.formation-index', [
+            'formations' => Formation::with(['especes', 'duree'])->orderBy('id')->get(),
+        ]);
     }
 }
