@@ -55,7 +55,9 @@ Route::get('/alim', [FrontController::class, 'alim'])->name('front.alim');
 Route::prefix('/oligovitamines')->group(function () {
     Route::get('', Oligos::class)->name('oligos.outil');
     Route::get('/avertissement', [FrontController::class, 'avertissement'])->name('oligos.avertissement');
-    Route::get('/parametres', OligosParametres::class)->name('oligos.parametres');
+    Route::get('/parametres', OligosParametres::class)
+        ->middleware(['auth', 'role:antikor'])
+        ->name('oligos.parametres');
     Route::get('/dosages', Dosages::class)->name('oligos.dosages');
 });
 Route::get('/macroéléments', Macros::class)->name('macros.outil');

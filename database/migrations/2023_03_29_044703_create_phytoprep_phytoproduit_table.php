@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('phytoprep_id')->constrained();
             $table->foreignId('phytoproduit_id')->constrained();
-            $table->float('quantite');
+            $table->decimal('quantite', 8, 2);
         });
     }
 

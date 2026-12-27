@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('nom', 191);
             $table->foreignId('altype_id')->constrained()->onUpdate('cascade')->onDelete('cascade');
             $table->foreignId('alstade_id')->constrained()->onUpdate('cascade')->onDelete('cascade')->nullable();
-            $table->float('MS', 4, 1);
-            $table->float('Ptot', 4, 1)->nullable(); // phosphore total
-            $table->float('P', 4, 1); // phosphore absorbable
-            $table->float('Catot', 4, 1)->nullable(); // calcium total
-            $table->float('Ca', 4, 1); // calcium absorbable
+            $table->decimal('MS', 4, 1);
+            $table->decimal('Ptot', 4, 1)->nullable(); // phosphore total
+            $table->decimal('P', 4, 1); // phosphore absorbable
+            $table->decimal('Catot', 4, 1)->nullable(); // calcium total
+            $table->decimal('Ca', 4, 1); // calcium absorbable
             $table->string('link', 191)->nullable();
         });
     }
