@@ -32,7 +32,7 @@
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C0Ttz59u.css",
+    "file": "assets/app-CwYquEpX.css",
     "name": "app",
     "names": [
       "app.css"
@@ -104,9 +104,21 @@
     "src": "resources/fonts/SourceSansPro-SemiBoldItalic.ttf"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Cp7vZ4Rp.js",
+    "file": "assets/app-CQGbjQVV.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/matomo.js": {
+    "file": "assets/matomo-HA4B5-Ol.js",
+    "name": "matomo",
+    "src": "resources/js/matomo.js",
+    "isEntry": true
+  },
+  "resources/js/passkeys.js": {
+    "file": "assets/passkeys-DypYkt0w.js",
+    "name": "passkeys",
+    "src": "resources/js/passkeys.js",
     "isEntry": true
   },
   "storage/app/public/img/reproduction/fleche.svg": {

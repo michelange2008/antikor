@@ -1,16 +1,16 @@
-<nav x-data="{ open: false }" class="sticky top-0 z-30 px-2 bg-white border-b border-gray-100 shadow-md shadow-gray-500 dark:bg-gray-800 dark:border-gray-700">
+<nav aria-label="Navigation principale" class="sticky top-0 z-30 px-2 bg-white border-b border-gray-100 shadow-md shadow-gray-500 dark:bg-gray-800 dark:border-gray-700">
     <!-- Primary Navigation Menu -->
 
     <div class="flex justify-between h-16">
-        <div class="flex">
+        <div class="flex min-w-0">
             @hasrole('antikor')
-                <div class="flex items-center shrink-0">
+                <div class="flex items-center min-w-0">
                     <a href="{{ route('home') }}" aria-label="Accueil intranet">
                         <img class="ml-2 h-10" src="{{ url('storage/img/icone_AVER.svg') }}" alt="">
                     </a>
                 </div>
             @else
-                <div class="flex items-center shrink-0">
+                <div class="flex items-center min-w-0">
                     <a href="https://fevec.fr" target="_blank" rel="noopener" title="Site de la FEVEC">
                         <img class="h-12" src="{{ url('storage/img/logo_fevec.png') }}" alt="">
                     </a>
@@ -20,7 +20,7 @@
                 </div>
             @endhasrole
 
-            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+            <div class="hidden space-x-3 lg:-my-px lg:ml-4 lg:flex 2xl:space-x-8">
                 <!-- Navigation Links -->
                 @auth
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
@@ -49,11 +49,6 @@
                 <x-nav-link :href="route('front.alim')" :active="request()->routeIs('front.alim')">
                     {{ ucfirst(__('menu.alim')) }}
                 </x-nav-link>
-                
-                {{-- <x-dropdown-perso id='mineraux' :haut="'mineraux'" :bas="[
-                    ['name' => 'macros', 'route' => 'macros.outil'],
-                    ['name' => 'oligos', 'route' => 'oligos.outil'],
-                ]"></x-dropdown-perso> --}}
 
                 <x-nav-link :href="route('front.reproduction')" :active="request()->routeIs('front.reproduction')">
                     {{ ucfirst(__('menu.repro')) }}
@@ -72,145 +67,78 @@
             </div>
         </div>
 
-        <!-- Settings Dropdown -->
-        <div class="hidden sm:flex sm:items-center sm:ml-6">
-            <x-dropdown align="right" width="48">
-                <x-slot name="trigger">
-                    <button
-                        class="inline-flex items-center px-3 py-2 text-sm font-medium leading-4 text-gray-500 bg-white rounded-md border border-transparent transition duration-150 ease-in-out dark:text-gray-400 dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-hidden">
-                        <div>{{ Auth::user()->name ?? '' }}</div>
-
-                        <div class="ml-1">
-                            <svg class="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </button>
-                </x-slot>
-                @auth
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('profile.Profile') }}
-                        </x-dropdown-link>
-
-                        <!-- Authentication -->
+        <div class="ml-auto flex items-center gap-1">
+            @auth
+                <details class="relative group" name="navigation" x-data
+                    @click.outside="$el.open = false"
+                    @keydown.escape.stop="$el.open = false; $refs.account.focus()">
+                    <summary x-ref="account" class="flex cursor-pointer list-none items-center gap-1 rounded-md p-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 [&::-webkit-details-marker]:hidden">
+                        <i class="fa-solid fa-user sm:hidden" aria-hidden="true"></i>
+                        <span class="max-w-32 truncate max-sm:sr-only 2xl:max-w-52">{{ Auth::user()->name }}</span>
+                        <svg class="h-4 w-4 shrink-0 fill-current group-open:rotate-180" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M5 7l5 5 5-5z"/>
+                        </svg>
+                    </summary>
+                    <div class="absolute right-0 z-50 mt-2 w-48 rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-700">
+                        <x-dropdown-link :href="route('profile.edit')">{{ __('profile.Profile') }}</x-dropdown-link>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                onclick="event.preventDefault();
-                                                this.closest('form').submit();">
+                            <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
                                 {{ __('auth.Log Out') }}
-                            </x-dropdown-link>
+                            </button>
                         </form>
-                    </x-slot>
-                @else
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('login')">
-                            {{ __('Se connecter') }}
-                        </x-dropdown-link>
-                    </x-slot>
-                @endauth
-            </x-dropdown>
-        </div>
-
-        <!-- Hamburger -->
-        <div class="flex items-center -mr-2 sm:hidden">
-            <button @click="open = ! open"
-                class="inline-flex justify-center items-center p-2 text-gray-400 rounded-md transition duration-150 ease-in-out dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 focus:outline-hidden focus:bg-gray-100 dark:focus:bg-gray-900 focus:text-gray-500 dark:focus:text-gray-400">
-                <svg class="w-6 h-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                    <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    <path :class="{ 'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-    </div>
-
-
-    <!-- Responsive Navigation Menu -->
-    <div :class="{ 'block': open, 'hidden': !open }" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            @auth
-                <x-responsive-nav-link :class="'font-bold'" :href="route('home')" :active="request()->routeIs('home')">
-                    {{ ucfirst(__('menu.home')) }}
-                </x-responsive-nav-link>
+                    </div>
+                </details>
             @else
-                <x-responsive-nav-link :class="'font-bold'" :href="route('front.index')" :active="request()->routeIs('front.index')">
-                    {{ ucfirst(__('Accueil')) }}
-                </x-responsive-nav-link>
+                <a class="whitespace-nowrap px-2 text-sm" href="{{ route('login') }}">Se connecter</a>
             @endauth
 
-            @hasrole('antikor')
-                <x-responsive-nav-link :class="'font-bold'">
-                    {{ ucfirst(__('menu.aromaliste')) }}
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :class="'ml-2'" :href="route('produits')" :active="request()->routeIs('produits')">
-                    {{ ucfirst(__('menu.produits')) }}
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :class="'ml-2'" :href="route('preparations')" :active="request()->routeIs('preparations')">
-                    {{ ucfirst(__('menu.preps')) }}
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :class="'ml-2'" :href="route('formapreparations')" :active="request()->routeIs('formapreparations')">
-                    {{ ucfirst(__('menu.formapreparations')) }}
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :class="'ml-2'" :href="route('formaproduits')" :active="request()->routeIs('formaproduits')">
-                    {{ ucfirst(__('menu.formaproduits')) }}
-                </x-responsive-nav-link>
-            @endhasrole
-
-            <x-responsive-nav-link :class="'font-bold'" :href="route('formations.index')" :active="request()->routeIs('formations.index')">
-                {{ ucfirst(__('menu.formations')) }}
-            </x-responsive-nav-link>
-
-            <x-responsive-nav-link :class="'font-bold'" :href="route('front.alim')" :active="request()->routeIs('front.alim')">
-                {{ ucfirst(__('menu.alim')) }}
-            </x-responsive-nav-link>
-
-            <x-responsive-nav-link :class="'font-bold'" :href="route('front.reproduction')" :active="request()->routeIs('front.reproduction')">
-                {{ ucfirst(__('menu.repro')) }}
-            </x-responsive-nav-link>
-
-        </div>
-
-        <!-- Responsive Settings Options -->
-        @auth
-            <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
-                <div class="px-4">
-                    <div class="text-base font-medium text-gray-800 dark:text-gray-200">{{ Auth::user()->name ?? '' }}
-                    </div>
-                    <div class="text-sm font-medium text-gray-500">{{ Auth::user()->email ?? '' }}</div>
-                </div>
-
-                <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :class="'ml-2'" :href="route('profile.edit')">
-                        {{ __('profile.Profile') }}
-                    </x-responsive-nav-link>
-
-                    <!-- Authentication -->
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-
-                        <x-responsive-nav-link :class="'ml-2'" :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                            {{ __('Log Out') }}
+            <details class="lg:hidden" name="navigation" x-data
+                @click.outside="$el.open = false"
+                @keydown.escape.stop="$el.open = false; $refs.menu.focus()">
+                <summary x-ref="menu" aria-label="Menu" class="flex cursor-pointer list-none p-2 [&::-webkit-details-marker]:hidden">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </summary>
+                <div class="absolute inset-x-0 top-full max-h-[75vh] overflow-y-auto bg-white py-2 shadow-lg dark:bg-gray-800">
+                    @auth
+                        <x-responsive-nav-link :href="route('home')">Accueil</x-responsive-nav-link>
+                        <x-responsive-nav-link :href="route('profile.edit')">Mon profil</x-responsive-nav-link>
+                    @else
+                        <x-responsive-nav-link :href="route('front.index')">Accueil</x-responsive-nav-link>
+                    @endauth
+                    @role('antikor')
+                        <p class="px-4 py-2 font-bold">Aromaliste</p>
+                        @foreach (['produits' => 'produits', 'preps' => 'preparations', 'formapreparations' => 'formapreparations', 'formaproduits' => 'formaproduits'] as $label => $route)
+                            <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
+                                {{ ucfirst(__('menu.'.$label)) }}
+                            </x-responsive-nav-link>
+                        @endforeach
+                    @else
+                        <x-responsive-nav-link :href="route('front.antikor')">{{ __('menu.who') }}</x-responsive-nav-link>
+                    @endrole
+                    @foreach (['formations' => 'formations.index', 'alim' => 'front.alim', 'repro' => 'front.reproduction'] as $label => $route)
+                        <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
+                            {{ ucfirst(__('menu.'.$label)) }}
                         </x-responsive-nav-link>
-                    </form>
+                    @endforeach
+                    @role('webmin')
+                        <p class="px-4 py-2 font-bold">{{ __('menu.admin') }}</p>
+                        @foreach (['users', 'roles', 'permissions', 'aliments', 'rations'] as $route)
+                            <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
+                                {{ __('menu.'.$route) }}
+                            </x-responsive-nav-link>
+                        @endforeach
+                    @endrole
+                    @auth
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2 text-left">{{ __('auth.Log Out') }}</button>
+                        </form>
+                    @endauth
                 </div>
-            </div>
-        @else
-            <x-dropdown-link :href="route('login')">
-                {{ __('Se connecter') }}
-            </x-dropdown-link>
-        @endauth
+            </details>
+        </div>
     </div>
 </nav>

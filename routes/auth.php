@@ -4,7 +4,9 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Auth\LoginLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
+use Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\VerifyEmailController;
@@ -15,6 +17,16 @@ Route::middleware('guest')->group(function () {
                 ->name('login');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
+
+    Route::post('login/link', [LoginLinkController::class, 'send'])
+        ->middleware([InvokeDeferredCallbacks::class, 'throttle:10,1,login-mail-'])->name('login.link.send');
+    Route::get('login/code', [LoginLinkController::class, 'code'])->name('login.code');
+    Route::post('login/code', [LoginLinkController::class, 'verifyCode'])
+        ->middleware('throttle:15,1,login-code-')->name('login.code.verify');
+    Route::get('login/link/{id}/{token}', [LoginLinkController::class, 'show'])
+        ->whereNumber('id')->where('token', '[a-zA-Z0-9]{64}')->name('login.link.show');
+    Route::post('login/link/confirm', [LoginLinkController::class, 'login'])
+        ->middleware('throttle:15,1,login-confirm-')->name('login.link.confirm');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
                 ->name('password.request');
@@ -44,7 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
                 ->name('password.confirm');
 
-    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
+    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store'])->middleware('throttle:6,1');
 
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 

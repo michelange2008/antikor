@@ -168,7 +168,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => env('SESSION_SECURE_COOKIE', parse_url(config('app.url'), PHP_URL_SCHEME) === 'https'),
 
     /*
     |--------------------------------------------------------------------------
