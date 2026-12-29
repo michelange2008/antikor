@@ -2,7 +2,7 @@
 
     <x-titres.titre icone="public.svg">Utilisateurs</x-titres.titre>
 
-    <div class="grid gap-2 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-4">
+    <div class="grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-4">
         <div class="min-w-0">
             @foreach ($users as $user)
                 <article wire:key="user-{{ $user->id }}" x-show="el == -1 || el == {{ $loop->index }}"
