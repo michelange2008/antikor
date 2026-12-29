@@ -1,13 +1,14 @@
 <x-guest-layout>
     <div class="mx-auto max-w-md px-5 py-12">
         <h1 class="mb-4 text-2xl font-semibold">Confirmer votre identité</h1>
-        <p class="mb-3">Cette opération nécessite une confirmation récente. Ouvrez le lien dans ce navigateur puis reprenez votre opération.</p>
+        <p class="mb-3">Cette opération nécessite une confirmation récente.</p>
         <x-auth-session-status class="mb-4" :status="session('status')" />
+        <x-login-code />
         <form method="POST" action="{{ route('login.link.send') }}">
             @csrf
             <strong class="break-all">{{ auth()->user()->email }}</strong>
             <x-forms.input-error :messages="$errors->get('link_email')" class="mt-2" />
-            <x-buttons.success-button class="w-full">Recevoir un lien de confirmation</x-buttons.success-button>
+            <x-buttons.success-button class="w-full">{{ session('login_code.expires', 0) > now()->timestamp ? 'Renvoyer le lien et le code' : 'Recevoir un lien et un code' }}</x-buttons.success-button>
         </form>
         @passkeyBrowser
             @if (auth()->user()->hasPasskeysEnabled())

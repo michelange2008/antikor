@@ -18,6 +18,28 @@ class LoginLinks
         }
 
         $token = ($recovery ? 'secours-' : '').Str::random(64);
+
+        return $this->store($user, $token);
+    }
+
+    public function issueWithCode(User $user, string $nonce, string $code): string
+    {
+        return $this->store($user, $this->tokenForCode($nonce, $code));
+    }
+
+    public function consumeCode(string $id, string $nonce, string $code): ?User
+    {
+        return $this->consume($id, $this->tokenForCode($nonce, $code));
+    }
+
+    // Le lien et le code utilisent le même jeton à usage unique, sans stocker le code.
+    private function tokenForCode(string $nonce, string $code): string
+    {
+        return hash_hmac('sha256', 'login:'.$nonce.':'.$code, config('app.key'));
+    }
+
+    private function store(User $user, string $token): string
+    {
         $key = $this->key($user->id, $token);
         $saved = Cache::lock($key.':lock', 10)->get(fn () => Cache::put(
             $key, $this->digest($user, $token), now()->addMinutes(self::MINUTES)

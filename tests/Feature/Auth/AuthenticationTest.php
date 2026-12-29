@@ -13,12 +13,12 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_only_email_links_and_passkeys_are_offered(): void
+    public function test_email_links_codes_and_passkeys_are_offered(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Recevoir un lien de connexion')
-            ->assertSee('Se connecter avec une clé')->assertDontSee('password')->assertDontSee('code à six chiffres');
+        $this->get('/login')->assertOk()->assertSee('Recevoir un lien et un code')
+            ->assertSee('Se connecter avec une clé')->assertDontSee('password')->assertDontSee('one-time-code');
         $this->post('/login', ['email' => 'test@example.test', 'password' => 'password'])->assertStatus(405);
-        foreach (['/forgot-password', '/reset-password', '/login/code', '/confirm-password'] as $url) {
+        foreach (['/forgot-password', '/reset-password', '/confirm-password'] as $url) {
             $this->post($url)->assertNotFound();
             $this->get($url)->assertNotFound();
         }

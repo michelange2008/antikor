@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notification;
 
 class LoginLink extends Notification
 {
-    public function __construct(public readonly string $url) {}
+    public function __construct(public readonly string $url, public readonly string $code) {}
 
     public function via(object $notifiable): array
     {
@@ -20,10 +20,13 @@ class LoginLink extends Notification
         return (new MailMessage)
             ->subject('Votre connexion à Antikor')
             ->greeting('Bonjour,')
-            ->line('Ouvrez ce lien sur un appareil personnel. Toute nouvelle connexion sera mémorisée pendant 90 jours.')
+            ->line('Sur l’appareil où vous souhaitez vous connecter, utilisez le bouton ci-dessous.')
             ->action('Continuer vers Antikor', $this->url)
-            ->line('Ce lien personnel est valable '.LoginLinks::MINUTES.' minutes et utilisable une seule fois. Seul le dernier lien envoyé fonctionne.')
-            ->line('Ne transmettez ce courriel à personne. Si vous n’avez pas demandé ce lien, ignorez ce message.')
+            ->line('Vous lisez ce message sur un autre appareil ? Saisissez ce code dans le navigateur où vous avez fait la demande.')
+            ->line('**'.$this->code.'**')
+            ->line('Le lien et le code expirent après '.LoginLinks::MINUTES.' minutes. Utiliser l’un désactive l’autre. Seul le dernier courriel est valable.')
+            ->line('Toute nouvelle connexion sera mémorisée pendant 90 jours. Utilisez un appareil personnel.')
+            ->line('Ne transmettez ce courriel à personne. Si vous n’avez pas demandé cet envoi, ignorez ce message.')
             ->salutation('L’équipe Antikor');
     }
 }

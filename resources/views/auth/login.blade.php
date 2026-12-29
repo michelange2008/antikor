@@ -3,6 +3,7 @@
         <h1 class="mb-4 text-2xl font-semibold">Connexion à l’intranet</h1>
         <x-auth-session-status class="mb-4" :status="session('status')" />
 
+        <x-login-code />
         <form class="space-y-3" method="POST" action="{{ route('login.link.send') }}">
             @csrf
             <div>
@@ -11,9 +12,9 @@
                     :value="old('link_email')" required maxlength="255" autocomplete="email" />
                 <x-forms.input-error :messages="$errors->get('link_email')" class="mt-2" />
             </div>
-            <x-buttons.success-button class="w-full">Recevoir un lien de connexion</x-buttons.success-button>
+            <x-buttons.success-button class="w-full">Recevoir un lien et un code</x-buttons.success-button>
         </form>
-        <p class="mt-2 text-sm text-gray-600">Le lien vous connecte automatiquement pour 90 jours. Ouvrez-le sur un appareil personnel.</p>
+        <p class="mt-2 text-sm text-gray-600">La connexion sera mémorisée pendant 90 jours. Utilisez un appareil personnel.</p>
 
         @passkeyBrowser
             <div data-passkey data-origin="{{ config('passkeys.allowed_origins.0') }}"

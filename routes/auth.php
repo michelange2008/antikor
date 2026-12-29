@@ -12,6 +12,8 @@ Route::get('login', [AuthenticatedSessionController::class, 'create'])->middlewa
 
 Route::post('login/link', [LoginLinkController::class, 'send'])
     ->middleware([InvokeDeferredCallbacks::class, 'throttle:10,1,login-mail-'])->name('login.link.send');
+Route::post('login/code', [LoginLinkController::class, 'loginWithCode'])
+    ->middleware('throttle:15,1,login-code-')->name('login.code');
 Route::get('login/link/{id}/{token}', [LoginLinkController::class, 'show'])
     ->whereNumber('id')->where('token', '(?:secours-)?[a-zA-Z0-9]{64}')->name('login.link.show');
 Route::post('login/link/confirm', [LoginLinkController::class, 'login'])
