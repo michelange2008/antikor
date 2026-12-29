@@ -8,19 +8,19 @@
                 <article wire:key="user-{{ $user->id }}" x-show="el == -1 || el == {{ $loop->index }}"
                     class="my-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 bg-gray-300 px-3 py-2 shadow shadow-gray-700">
                     <div class="contents sm:flex sm:flex-col sm:gap-2">
-                        <h2 class="wrap-anywhere text-lg leading-6 font-bold">{{ $user->name }}
-                            <span class="block text-sm font-normal text-gray-700 sm:inline"><span class="hidden sm:inline">(</span>{{ $user->email }}<span class="hidden sm:inline">)</span></span>
+                        <h2 class="wrap-anywhere text-xl leading-6 font-bold">{{ $user->name }}
+                            <span class="block sm:text-lg text-sm font-normal text-gray-700 sm:inline"><span class="hidden sm:inline">(</span>{{ $user->email }}<span class="hidden sm:inline">)</span></span>
                         </h2>
                         @if ($user->roles->isNotEmpty())
                             <ul aria-label="Rôles" class="col-span-2 row-start-2 flex flex-wrap gap-1">
                                 @foreach ($user->roles as $role)
-                                    <li class="rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium wrap-anywhere text-teal-900">{{ $role->name }}</li>
+                                    <li class="rounded-full bg-teal-50 px-2 py-0.5 font-medium wrap-anywhere text-teal-900">{{ $role->name }}</li>
                                 @endforeach
                             </ul>
                         @endif
                     </div>
 
-                    <div class="col-start-2 row-start-1 flex gap-2 [&_button]:m-0 [&_button]:size-10 [&_button]:text-base sm:flex-col sm:gap-1 sm:[&_button]:h-8 sm:[&_button]:w-full sm:[&_button]:py-1 sm:[&_button]:text-sm">
+                    <div class="col-start-2 row-start-1 flex gap-2 [&_button]:m-0 [&_button]:size-12 [&_button]:text-base sm:flex-col sm:gap-1 sm:[&_button]:h-8 sm:[&_button]:w-full sm:[&_button]:py-1 sm:[&_button]:text-sm">
                         <div x-cloak x-show="el == {{ $loop->index }}" wire:click="cancel" x-on:click="el = -1">
                             <x-buttons.secondary-button>
                                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
