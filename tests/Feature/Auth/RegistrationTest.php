@@ -5,7 +5,6 @@ namespace Tests\Feature\Auth;
 use App\Livewire\Users;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -39,15 +38,13 @@ class RegistrationTest extends TestCase
         Livewire::test(Users::class)
             ->set('name', 'Test')
             ->set('email', 'test@example.com')
-            ->set('password', 'secret-test')
-            ->set('password_confirmation', 'secret-test')
+            ->assertDontSee('Mot de passe')
             ->set('rolesUser', [$role->id])
-            ->call('create')->assertHasNoErrors()
-            ->assertSet('password', '')->assertSet('password_confirmation', '');
+            ->call('create')->assertHasNoErrors();
 
         $created = User::where('email', 'test@example.com')->sole();
         $this->assertTrue($created->hasRole('antikor'));
-        $this->assertTrue(Hash::check('secret-test', $created->password));
+        $this->assertNotEmpty($created->getAuthPassword());
         $this->assertAuthenticatedAs($admin);
     }
 }

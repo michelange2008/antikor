@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
-use Illuminate\Validation\Rules;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 class Users extends Component
@@ -17,8 +17,6 @@ class Users extends Component
 
     public $name = '';
     public $email = '';
-    public $password = '';
-    public $password_confirmation = '';
     public $rolesUser = [];
 
     public $updateMode = false;
@@ -57,13 +55,13 @@ class Users extends Component
             ...$this->roleRules(),
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
         DB::transaction(function () {
             $user = User::create([
                 'name' => $this->name,
                 'email' => $this->email,
-                'password' => Hash::make($this->password),
+                // Colonne obligatoire et empreinte utilisée par le cookie Laravel.
+                'password' => Hash::make(Str::random(64)),
             ]);
             $user->roles()->sync($this->rolesUser);
         });
@@ -106,7 +104,6 @@ class Users extends Component
 
     function maj()
     {
-        $this->reset('password', 'password_confirmation');
         $this->name='';
         $this->email = '';
         $this->updateMode = false;

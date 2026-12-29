@@ -62,11 +62,6 @@
                     <form wire:submit="create">
                         <x-forms.input-text-save id="nouveau" name="Nom" :model="'name'" />
                         <x-forms.input-email-save id="nouveau_email" name="Email" :model="'email'" />
-                        <x-forms.input-password-save id="password" name="password" intitule="Mot de passe"
-                            :model="'password'" />
-                        <x-forms.input-password-save id="password_confirmation" name="password_confirmation"
-                            intitule="Confirmation du mot de passe" :model="'password_confirmation'" />
-
                         <x-toggle-liste :items="$roles" :liste="$rolesUser" titre="Roles" />
 
                         <x-buttons.success-button><i class="fa-solid fa-square-plus"></i>

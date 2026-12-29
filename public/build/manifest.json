@@ -32,7 +32,7 @@
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CwYquEpX.css",
+    "file": "assets/app-OhZZFOrd.css",
     "name": "app",
     "names": [
       "app.css"
@@ -116,7 +116,7 @@
     "isEntry": true
   },
   "resources/js/passkeys.js": {
-    "file": "assets/passkeys-DypYkt0w.js",
+    "file": "assets/passkeys-XLBciAHH.js",
     "name": "passkeys",
     "src": "resources/js/passkeys.js",
     "isEntry": true

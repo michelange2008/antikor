@@ -17,10 +17,14 @@
             @csrf
             <input type="hidden" name="id" value="{{ $user->id }}">
             <input type="hidden" name="token" value="{{ $token }}">
-            <x-remember-device />
+            @if ($recovery)
+                <p class="mb-3">Lien de secours administrateur. Cette connexion ne sera pas mémorisée.</p>
+            @elseif (auth()->guest())
+                <x-remember-device />
+            @endif
             <x-buttons.success-button class="w-full">Confirmer la connexion</x-buttons.success-button>
         </form>
-        <a class="mt-4 block text-sm underline" href="{{ route('login') }}">Annuler</a>
+        <a class="mt-4 block text-sm underline" href="{{ auth()->check() ? route('profile.edit') : route('login') }}">Annuler</a>
     </main>
 </body>
 </html>

@@ -23,7 +23,7 @@ class LoginLinkTest extends TestCase
     private function requestLink(User $user): string
     {
         $this->post(route('login.link.send'), ['link_email' => $user->email])
-            ->assertRedirect(route('login.code'))->assertSessionHas('login_code');
+            ->assertRedirect(route('login'))->assertSessionHas('status');
         Notification::assertSentTo($user, LoginLink::class);
 
         return Notification::sent($user, LoginLink::class)->last()->url;
@@ -42,12 +42,12 @@ class LoginLinkTest extends TestCase
     {
         $user = User::factory()->create();
         $url = $this->requestLink($user);
-        $page = $this->get(route('login.code'))->assertOk()->assertSee('one-time-code')->getContent();
+        $page = $this->get(route('login'))->assertOk()->assertSee('vous recevrez un lien')->getContent();
         $this->assertStringStartsWith(rtrim(config('app.url'), '/').'/login/link/', $url);
         $this->assertStringNotContainsString($user->email, $url);
         $this->post(route('login.link.send'), ['link_email' => 'unknown@example.test'])
-            ->assertRedirect(route('login.code'));
-        $this->assertSame($page, $this->get(route('login.code'))->getContent());
+            ->assertRedirect(route('login'));
+        $this->assertSame($page, $this->get(route('login'))->getContent());
         Notification::assertCount(1);
         $this->assertDatabaseCount('users', 1);
     }
@@ -61,22 +61,22 @@ class LoginLinkTest extends TestCase
         $data = $this->credentials($url);
         $this->post(route('login.link.confirm'), $data)->assertRedirect(RouteServiceProvider::HOME)
             ->assertCookieMissing(Auth::guard('web')->getRecallerName())
-            ->assertSessionMissing('auth.password_confirmed_at');
+            ->assertSessionHas('auth.password_confirmed_at');
         $this->assertAuthenticatedAs($user);
         $this->post('/logout');
         $this->post(route('login.link.confirm'), $data)->assertSessionHasErrors('link_email');
         $this->assertGuest();
     }
 
-    public function test_email_login_can_remember_the_device_for_thirty_days(): void
+    public function test_email_login_can_remember_the_device_for_ninety_days(): void
     {
         $this->freezeSecond();
         $user = User::factory()->create();
         $data = $this->credentials($this->requestLink($user));
         $response = $this->post(route('login.link.confirm'), $data + ['remember' => 'on'])
-            ->assertSessionHas('auth.expires', now()->addDays(30)->timestamp);
+            ->assertSessionHas('auth.expires', now()->addDays(90)->timestamp);
         $this->assertAuthenticatedAs($user);
-        $this->assertSame(now()->addDays(30)->timestamp,
+        $this->assertSame(now()->addDays(90)->timestamp,
             $response->getCookie(Auth::guard('web')->getRecallerName())->getExpiresTime());
     }
 
@@ -102,115 +102,19 @@ class LoginLinkTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_code_logs_in_once_and_invalidates_the_link(): void
-    {
-        $this->freezeSecond();
-        $user = User::factory()->create();
-        $url = $this->requestLink($user);
-        $pending = session('login_code');
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        $this->assertMatchesRegularExpression('/^[0-9]{6}$/D', $code);
-
-        $this->post(route('login.code.verify'), ['code' => $code, 'remember' => 'on'])
-            ->assertRedirect(RouteServiceProvider::HOME)
-            ->assertSessionHas('auth.expires', now()->addDays(30)->timestamp)
-            ->assertSessionMissing('login_code')->assertSessionMissing('auth.password_confirmed_at');
-        $this->assertAuthenticatedAs($user);
-        $this->post('/logout');
-        $this->get($url)->assertRedirect(route('login'));
-        $this->withSession(['login_code' => $pending])
-            ->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('code');
-        $this->assertGuest();
-    }
-
-    public function test_the_link_invalidates_the_code_in_the_original_browser(): void
-    {
-        $user = User::factory()->create();
-        $data = $this->credentials($this->requestLink($user));
-        $pending = session('login_code');
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        session()->flush();
-        $this->post(route('login.link.confirm'), $data)->assertRedirect(RouteServiceProvider::HOME);
-        $this->post('/logout');
-        $this->withSession(['login_code' => $pending])
-            ->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('code');
-        $this->assertGuest();
-    }
-
-    public function test_five_wrong_codes_block_code_login_but_leave_the_link_available(): void
-    {
-        $user = User::factory()->create();
-        $url = $this->requestLink($user);
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        $wrong = $code === '000000' ? '000001' : '000000';
-        for ($i = 1; $i <= 5; $i++) {
-            $this->post(route('login.code.verify'), ['code' => $wrong])
-                ->assertRedirect(route($i === 5 ? 'login' : 'login.code'));
-        }
-
-        $this->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('link_email');
-        $this->assertGuest();
-        $this->post(route('login.link.confirm'), $this->credentials($url))->assertRedirect(RouteServiceProvider::HOME);
-        $this->assertAuthenticatedAs($user);
-    }
-
-    public function test_code_requires_original_session_and_expires_with_link(): void
-    {
-        $user = User::factory()->create();
-        $this->requestLink($user);
-        $pending = session('login_code');
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        session()->flush();
-        $this->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('link_email');
-        $this->travel(11)->minutes();
-        $this->withSession(['login_code' => $pending])
-            ->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('code');
-        $this->assertGuest();
-    }
-
-    public function test_code_allows_retry_and_respects_the_unchecked_remember_option(): void
-    {
-        $user = User::factory()->create();
-        $this->requestLink($user);
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        $this->post(route('login.code.verify'), ['code' => '12345'])->assertSessionHasErrors('code');
-        $this->post(route('login.code.verify'), ['code' => $code === '000000' ? '000001' : '000000'])
-            ->assertSessionHasErrors('code');
-        $this->post(route('login.code.verify'), ['code' => $code])
-            ->assertCookieMissing(Auth::guard('web')->getRecallerName())
-            ->assertSessionMissing('auth.expires');
-        $this->assertAuthenticatedAs($user);
-    }
-
-    public function test_new_mail_supersedes_the_previous_code_even_in_the_previous_session(): void
-    {
-        $user = User::factory()->create();
-        $this->requestLink($user);
-        $previous = session('login_code');
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
-        $this->requestLink($user);
-        $this->withSession(['login_code' => $previous])
-            ->post(route('login.code.verify'), ['code' => $code])->assertSessionHasErrors('code');
-        $this->assertGuest();
-    }
-
-    public function test_rate_limit_displays_wait_and_preserves_last_code(): void
+    public function test_rate_limit_displays_wait_and_preserves_last_link(): void
     {
         $this->freezeSecond();
         $user = User::factory()->create();
         for ($i = 0; $i < 3; $i++) {
-            $this->requestLink($user);
+            $url = $this->requestLink($user);
         }
-        $pending = session('login_code');
-        $code = Notification::sent($user, LoginLink::class)->last()->code;
         $this->travel(9)->minutes();
         $this->post(route('login.link.send'), ['link_email' => $user->email])
-            ->assertRedirect(route('login'))->assertSessionHasErrors('link_email')
-            ->assertSessionHas('login_code', $pending);
-        $this->get(route('login'))->assertSee('Aucun nouvel envoi')->assertSee('1 min 00 s')
-            ->assertSee('Saisir le dernier code reçu');
+            ->assertRedirect(route('login'))->assertSessionHasErrors('link_email');
+        $this->get(route('login'))->assertSee('Aucun nouvel envoi')->assertSee('1 min 00 s');
         Notification::assertCount(3);
-        $this->post(route('login.code.verify'), ['code' => $code])->assertRedirect(RouteServiceProvider::HOME);
+        $this->post(route('login.link.confirm'), $this->credentials($url))->assertRedirect(RouteServiceProvider::HOME);
         $this->assertAuthenticatedAs($user);
     }
 
@@ -219,7 +123,7 @@ class LoginLinkTest extends TestCase
         $user = User::factory()->create();
         foreach ([$user->email, 'unknown@example.test'] as $email) {
             for ($i = 0; $i < 3; $i++) {
-                $this->post(route('login.link.send'), ['link_email' => $email])->assertRedirect(route('login.code'));
+                $this->post(route('login.link.send'), ['link_email' => $email])->assertRedirect(route('login'));
             }
             $this->post(route('login.link.send'), ['link_email' => $email])
                 ->assertRedirect(route('login'))->assertSessionHasErrors('link_email');

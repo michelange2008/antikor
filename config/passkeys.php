@@ -10,5 +10,5 @@ return [
     'relying_party_id' => $url['host'],
     'allowed_origins' => [$origin],
     'redirect' => RouteServiceProvider::HOME,
-    'management_middleware' => ['password.confirm:password.confirm,300'],
+    'management_middleware' => ['password.confirm:identity.confirm,300'],
 ];

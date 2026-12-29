@@ -7,7 +7,7 @@ function errorMessage(error, registering) {
     if (error.status === 429) return 'Trop de tentatives. Réessayez dans une minute.';
     return registering
         ? 'Enregistrement impossible. Vérifiez le nom et les réglages de votre appareil.'
-        : 'Connexion par clé impossible. Réessayez ou utilisez votre mot de passe.';
+        : 'Connexion par clé impossible. Réessayez ou demandez un lien par courriel.';
 }
 
 function initPasskeys(root) {
@@ -53,8 +53,8 @@ function initPasskeys(root) {
 
     if (registering) control.form.addEventListener('submit', run);
     else control.addEventListener('click', run);
-    const hint = root.querySelector('[data-passkey-hint]');
-    if (hint) hint.hidden = false;
+    const controls = root.querySelector('[data-passkey-controls]');
+    if (controls) controls.hidden = false;
     control.hidden = false;
     control.disabled = false;
 }

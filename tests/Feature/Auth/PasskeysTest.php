@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Services\LoginLinks;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Passkeys\Passkey;
@@ -25,7 +26,7 @@ class PasskeysTest extends TestCase
 
     public function test_login_needs_no_username_and_requires_user_verification(): void
     {
-        $this->get('/login')->assertSee('Se connecter avec une clé')->assertSee('30 jours');
+        $this->get('/login')->assertSee('Se connecter avec une clé')->assertSee('90 jours');
         $this->getJson(route('passkey.login-options'))->assertOk()
             ->assertJsonPath('options.userVerification', 'required')
             ->assertJsonPath('options.rpId', parse_url(config('app.url'), PHP_URL_HOST))
@@ -39,9 +40,9 @@ class PasskeysTest extends TestCase
     {
         $this->getJson(route('passkey.registration-options'))->assertUnauthorized();
         $user = User::factory()->create();
-        $this->actingAs($user)->get(route('profile.passkeys'))->assertRedirect(route('password.confirm'));
+        $this->actingAs($user)->get(route('profile.passkeys'))->assertRedirect(route('identity.confirm'));
         $this->getJson(route('passkey.registration-options'))->assertStatus(423);
-        $this->post(route('password.confirm'), ['password' => 'password'])
+        $this->loginByLink($user)
             ->assertRedirect(route('profile.passkeys'));
         $this->getJson(route('passkey.registration-options'))->assertOk()
             ->assertJsonPath('options.user.name', $user->email)
@@ -77,23 +78,20 @@ class PasskeysTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_remember_is_optional(): void
+    private function loginByLink(User $user, bool $remember = false)
     {
-        $name = Auth::guard('web')->getRecallerName();
-        $user = User::factory()->create();
-        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
-            ->assertCookieMissing($name)->assertSessionMissing('auth.expires');
-        $this->post('/logout')->assertRedirect('/');
-        $this->assertGuest();
+        $url = app(LoginLinks::class)->issue($user);
+
+        return $this->post(route('login.link.confirm'), [
+            'id' => (string) $user->id, 'token' => basename($url), 'remember' => $remember,
+        ]);
     }
 
     public function test_explicit_logout_removes_persistence(): void
     {
         $user = User::factory()->create();
         $name = Auth::guard('web')->getRecallerName();
-        $cookie = $this->post('/login', [
-            'email' => $user->email, 'password' => 'password', 'remember' => 'on',
-        ])->getCookie($name);
+        $cookie = $this->loginByLink($user, true)->getCookie($name);
 
         app('cookie')->flushQueuedCookies();
         $this->withCookie($name, $cookie->getValue())->post('/logout')
@@ -108,10 +106,8 @@ class PasskeysTest extends TestCase
         $this->freezeSecond();
         $user = User::factory()->create();
         $name = Auth::guard('web')->getRecallerName();
-        $expires = now()->addDays(30)->timestamp;
-        $response = $this->post('/login', [
-            'email' => $user->email, 'password' => 'password', 'remember' => 'on',
-        ])->assertSessionHas('auth.expires', $expires);
+        $expires = now()->addDays(90)->timestamp;
+        $response = $this->loginByLink($user, true)->assertSessionHas('auth.expires', $expires);
 
         $cookie = $response->getCookie($name);
         $this->assertSame($expires, $cookie->getExpiresTime());
@@ -121,7 +117,7 @@ class PasskeysTest extends TestCase
         session()->flush();
         Auth::forgetGuards();
         app('cookie')->flushQueuedCookies();
-        $this->travel(29)->days();
+        $this->travel(89)->days();
         $this->withCookie($name, $cookie->getValue())->get('/profile')
             ->assertOk()->assertSessionHas('auth.expires', $expires)
             ->assertSessionMissing('auth.password_confirmed_at')->assertCookieMissing($name);

@@ -16,6 +16,7 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
             ->get('/profile');
 
         $response->assertOk();
@@ -27,6 +28,7 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => 'test@example.com',
@@ -49,6 +51,7 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => $user->email,
@@ -67,8 +70,9 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
             ->delete('/profile', [
-                'password' => 'password',
+                'confirmation' => 'SUPPRIMER',
             ]);
 
         $response
@@ -79,19 +83,20 @@ class ProfileTest extends TestCase
         $this->assertNull($user->fresh());
     }
 
-    public function test_correct_password_must_be_provided_to_delete_account(): void
+    public function test_explicit_confirmation_must_be_provided_to_delete_account(): void
     {
         $user = User::factory()->create();
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => now()->timestamp])
             ->from('/profile')
             ->delete('/profile', [
-                'password' => 'wrong-password',
+                'confirmation' => 'NON',
             ]);
 
         $response
-            ->assertSessionHasErrorsIn('userDeletion', 'password')
+            ->assertSessionHasErrorsIn('userDeletion', 'confirmation')
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());

@@ -2,7 +2,7 @@
     <section class="mx-auto my-6 max-w-xl rounded-lg bg-white p-5 shadow sm:p-8">
         <a href="{{ route('profile.edit') }}" class="text-sm underline">Retour au profil</a>
         <h1 class="my-4 text-2xl font-semibold">Mes clés d’accès</h1>
-        <p>Utilisez le déverrouillage de votre appareil pour vous connecter. Votre mot de passe reste utilisable.</p>
+        <p>Vous pouvez aussi vous connecter par lien envoyé à votre adresse électronique.</p>
         <p class="mt-2 text-sm">La révocation coupe les sessions ouvertes avec cette clé, y compris sur les appareils où elle est synchronisée.</p>
         @if (session('status') === 'passkey-deleted')
             <p role="status" class="mt-4 text-teal-800">Clé révoquée.</p>
@@ -31,21 +31,25 @@
                 <li class="py-4">Aucune clé enregistrée.</li>
             @endforelse
         </ul>
-        <div data-passkey data-origin="{{ config('passkeys.allowed_origins.0') }}" data-action="register" data-options="{{ route('passkey.registration-options') }}"
-            data-submit="{{ route('passkey.store') }}">
-            <x-passkey-origin />
-            <form>
-                <fieldset disabled>
-                    <x-forms.input-label for="key-name" value="Nom de la nouvelle clé" />
-                    <x-forms.text-input class="my-2 w-full" id="key-name" required
-                        autocomplete="off" maxlength="100" pattern=".*\S.*" placeholder="Mon téléphone" />
-                    <x-buttons.success-button class="disabled:opacity-60">Ajouter une clé d’accès</x-buttons.success-button>
-                </fieldset>
-            </form>
-            <p role="status" class="text-sm text-gray-700" data-passkey-status>
-                Le module des clés d’accès ne s’est pas chargé. Vérifiez que JavaScript est activé et rechargez la page.
-            </p>
-            <p class="text-sm text-red-800" role="alert" data-passkey-error></p>
-        </div>
+        @passkeyBrowser
+            <div data-passkey data-origin="{{ config('passkeys.allowed_origins.0') }}" data-action="register" data-options="{{ route('passkey.registration-options') }}"
+                data-submit="{{ route('passkey.store') }}">
+                <x-passkey-origin />
+                <form>
+                    <fieldset disabled>
+                        <x-forms.input-label for="key-name" value="Nom de la nouvelle clé" />
+                        <x-forms.text-input class="my-2 w-full" id="key-name" required
+                            autocomplete="off" maxlength="100" pattern=".*\S.*" placeholder="Mon téléphone" />
+                        <x-buttons.success-button class="disabled:opacity-60">Ajouter une clé d’accès</x-buttons.success-button>
+                    </fieldset>
+                </form>
+                <p role="status" class="text-sm text-gray-700" data-passkey-status>
+                    Le module des clés d’accès ne s’est pas chargé. Vérifiez que JavaScript est activé et rechargez la page.
+                </p>
+                <p class="text-sm text-red-800" role="alert" data-passkey-error></p>
+            </div>
+        @else
+            <p>Pour ajouter une clé, ouvrez votre profil dans un navigateur compatible comme Chromium ou Brave.</p>
+        @endpasskeyBrowser
     </section>
 </x-app-layout>

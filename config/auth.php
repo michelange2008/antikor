@@ -38,7 +38,7 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'remember' => 30 * 24 * 60, // Durée en minutes
+            'remember' => 90 * 24 * 60, // Durée en minutes
             'provider' => 'users',
         ],
     ],
