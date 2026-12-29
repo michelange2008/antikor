@@ -5,17 +5,16 @@ namespace App\Livewire\Aromaliste;
 use App\Models\Formation;
 use App\Models\Phytoprep;
 use Illuminate\Database\Eloquent\Collection;
-use App\Traits\RequiresAntikor;
+use App\Traits\RequiresIntranet;
 use Livewire\Component;
-use Livewire\Features\SupportFormObjects\Form;
 
 class FormationsPreparations extends Component
 {
-    use RequiresAntikor;
+    use RequiresIntranet;
 
     public Collection $formations;
     public Collection $preparations;
-    public Formation $formation;
+    public ?Formation $formation = null;
     public $formationPreparations;
     public int $formationId = 2;
 
@@ -23,19 +22,21 @@ class FormationsPreparations extends Component
     {
         $this->formations = Formation::all();
         $this->preparations = Phytoprep::all();
-        $this->formation = Formation::find($this->formationId);
-        $this->formationPreparations = $this->formation->preparations;
+        $this->formation = $this->formations->find($this->formationId) ?? $this->formations->first();
+        $this->formationId = $this->formation?->id ?? 0;
+        $this->formationPreparations = $this->formation?->preparations ?? new Collection();
     }
 
     public function choisitFormation($formationId)
     {
         $this->formationId = $formationId;
-        $this->formation = Formation::find($formationId);
+        $this->formation = Formation::findOrFail($formationId);
         $this->formationPreparations = $this->formation->preparations;
     }
 
     public function enlevePreparation($preparationId)
     {
+        $this->requireAdmin();
         $this->formation->preparations()->detach($preparationId);
         $this->formationPreparations = $this->formation->preparations;
 
@@ -43,6 +44,7 @@ class FormationsPreparations extends Component
 
     public function ajoutePreparation($preparationId)
     {
+        $this->requireAdmin();
         $this->formation->preparations()->attach($preparationId);
         $this->formationPreparations = $this->formation->preparations;
 

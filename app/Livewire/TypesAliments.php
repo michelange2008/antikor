@@ -2,12 +2,14 @@
 
 namespace App\Livewire;
 
+use App\Traits\RequiresFoodEditor;
 use App\Models\Altype;
 use Livewire\Component;
 
 class TypesAliments extends Component
 {
-    public $altypes;
+    use RequiresFoodEditor;
+
     public $editItem = [];
     public $nouvelItem = [];
     public $couleurs = [];
@@ -17,7 +19,6 @@ class TypesAliments extends Component
 
     public function mount()
     {
-        $this->altypes = Altype::all();
         $this->libelles = config('aliments.types_libelles');
         $this->editItem['id'] = '';    
     }
@@ -30,38 +31,37 @@ class TypesAliments extends Component
 
     public function update()
     {
+        $this->validate(['editItem.nom' => 'required|string|max:191']);
         $this->editMode = 0;
         Altype::where('id', $this->editItem['id'])
             ->update([
                 "nom" => $this->editItem['nom'],
                 "couleur" => $this->editItem['couleur'],
             ]);
-        $this->altypes = Altype::all();
     }
 
     public function store()
     {
-        try {
-            $this->nouvelItem['couleur'];
-        } catch (\Throwable $th) {
-            $this->nouvelItem['couleur'] = "#111111";
-        }
+        $this->validate(['nouvelItem.nom' => 'required|string|max:191']);
         $altype = new Altype();
         $altype->nom = $this->nouvelItem['nom'];
-        $altype->couleur = $this->nouvelItem['couleur'];
+        $altype->couleur = $this->nouvelItem['couleur'] ?? '#111111';
         $altype->save();
         $this->nouvelItem = [];
-        $this->altypes = Altype::all();
     }
 
-    public function destroy($altype_id)
+    public function destroy(int $altype_id)
     {
-        Altype::destroy($altype_id);
-        $this->altypes = Altype::all();
+        $this->resetErrorBag('delete');
+        if (! Altype::whereKey($altype_id)->doesntHave('aliments')->delete()) {
+            $this->addError('delete', 'Suppression impossible. Vérifiez les aliments associés.');
+        }
     }
 
     public function render()
     {
-        return view('livewire.types-aliments');
+        return view('livewire.types-aliments', [
+            'altypes' => Altype::withCount('aliments')->get(),
+        ]);
     }
 }

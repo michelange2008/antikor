@@ -13,8 +13,8 @@ class LoginLinks
 
     public function issue(User $user, bool $recovery = false): string
     {
-        if ($recovery && ! $user->hasRole('webmin')) {
-            throw new RuntimeException('Le compte doit avoir le rôle webmin.');
+        if ($recovery && ! $user->hasRole('antikor')) {
+            throw new RuntimeException('Le compte doit avoir le rôle antikor.');
         }
 
         $token = ($recovery ? 'secours-' : '').Str::random(64);
@@ -65,7 +65,7 @@ class LoginLinks
             return null;
         }
 
-        return ! $this->isRecovery($token) || $user->hasRole('webmin') ? $user : null;
+        return ! $this->isRecovery($token) || $user->hasRole('antikor') ? $user : null;
     }
 
     public function consume(string $id, string $token): ?User

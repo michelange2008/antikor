@@ -9,15 +9,15 @@ use Illuminate\Support\Facades\Log;
 
 class AdminRecovery extends Command
 {
-    protected $signature = 'antikor:secours {email : Adresse du compte webmin}';
+    protected $signature = 'antikor:secours {email : Adresse du compte antikor}';
 
-    protected $description = 'Générer un lien de secours à usage unique pour un administrateur webmin';
+    protected $description = 'Générer un lien de secours à usage unique pour un administrateur antikor';
 
     public function handle(LoginLinks $links): int
     {
         $user = User::where('email', $this->argument('email'))->first();
-        if (! $user || ! $user->hasRole('webmin')) {
-            $this->error('Aucun administrateur webmin ne correspond à cette adresse.');
+        if (! $user || ! $user->hasRole('antikor')) {
+            $this->error('Aucun administrateur antikor ne correspond à cette adresse.');
 
             return self::FAILURE;
         }

@@ -1,68 +1,19 @@
 <div>
-
-    <x-titres.titre icone="formations_light.svg">Roles</x-titres.titre>
-
-    <div class="flex flex-col gap-2 md:gap-6 md:flex-row">
-
-        <div class="basis-full">
-            @foreach ($roles as $role)
-                <div class="flex flex-col p-6 my-3 bg-gray-300 shadow shadow-gray-800">
-
-                    <p class="md:text-xl">{{ $role->name }}</p>
-
-                    @if ($role->permissions->count() == 0)
-                    <p class="italic text-gray-700">Aucune permission</p>
-                        
-                    @else
-                        <p class="italic text-gray-700">Permissions: 
-                            @foreach ($role->permissions as $permission)
-                                <span class="px-2 not-italic md:text-lg">{{ $permission->name }}</span>
-                            @endforeach
-                        </p>
-                        
-                    @endif
-
-                    <p class="italic text-gray-700">Utilisateurs:
-                        @foreach ($role->users as $user)
-                            <span class="px-2 not-italic md:text-lg">{{ $user->name }}</span>
-                        @endforeach
-                    </p>
-
-                    <div class="flex flex-row gap-2 justify-start">
-                        @if (!$updateMode)
-                            <div wire:click="edit({{ $role->id }})">
-                                <x-buttons.success-button><i class="fa-solid fa-pencil"></i>
-                                    Modifier</x-buttons.success-button>
-                            </div>
-                        @else
-                            <div wire:click="cancel">
-                                <x-buttons.secondary-button><i class="fa-solid fa-pencil"></i>
-                                    Annuler</x-buttons.secondary-button>
-                            </div>
-                        @endif
-
-                        <div wire:click = "delete({{ $role->id }})" wire:confirm>
-                            <x-buttons.danger-button><i class="fa-solid fa-trash"></i>
-                                Supprimer</x-buttons.danger-button>
-                        </div>
-
-                    </div>
-
-                </div>
-            @endforeach
-
-        </div>
-
-        <div class="basis-full">
-            @if ($updateMode)
-                <x-roles.create-or-edit updateOrCreateTitre="Modification d'un rôle" placeholder="Modifier un rôle"
-                    :items="$permissions" :liste="$listePerms" titre="Liste des permissions" bouton="Mettre à jour"
-                    fa="fa-square-pen" updateOrCreateMethod="update" />
-            @else
-                <x-roles.create-or-edit updateOrCreateTitre="Ajout d'un nouveau rôle"
-                    placeholder="Saisir un nouveau rôle" :items="$permissions" :liste="$listePerms"
-                    titre="Liste des permissions" bouton="Créer" fa="fa-square-plus" updateOrCreateMethod="create" />
-            @endif
-        </div>
+    <x-titres.titre icone="formations_light.svg">Rôles</x-titres.titre>
+    <div class="my-5 grid gap-5 md:grid-cols-2">
+        @foreach ($roles as $role)
+            <section class="rounded-xl border bg-white p-5">
+                <h2 class="h2">{{ $role->name }}</h2>
+                <p class="my-3">{{ $role->name === 'antikor'
+                    ? 'Administration du site, gestion des comptes et modification des contenus.'
+                    : 'Consultation des contenus et utilisation des outils de calcul.' }}</p>
+                @if ($role->name === 'fevec')
+                    <p class="mb-3">Gestion des aliments, des types d’aliments et des stades de récolte.</p>
+                @endif
+                <h3 class="font-semibold">Utilisateurs</h3>
+                <p>{{ $role->users->pluck('name')->join(', ') ?: 'Aucun utilisateur' }}</p>
+            </section>
+        @endforeach
     </div>
+    <a class="text-vert-900 underline" href="{{ route('users') }}">Attribuer un rôle à un utilisateur</a>
 </div>

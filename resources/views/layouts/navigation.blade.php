@@ -1,3 +1,26 @@
+@auth
+    @php
+        $sections = ['home' => 'Accueil'];
+        if (auth()->user()->hasRole('antikor')) {
+            $sections['administration'] = 'Administration';
+        }
+        if (auth()->user()->hasAnyRole(\App\Models\User::INTRANET_ROLES)) {
+            $sections['aroma'] = 'Phytothérapie';
+        }
+        $sections += [
+            'front.alim' => 'Alimentation',
+            'front.reproduction' => 'Reproduction',
+            'qualite-lait' => 'Qualité du lait',
+        ];
+
+        $activeSection = match (true) {
+            request()->routeIs('users', 'roles', 'permissions', 'rations') => 'administration',
+            request()->routeIs('produits', 'preparations', 'composition', 'composition.*', 'formapreparations', 'formaproduits') => 'aroma',
+            request()->routeIs('macros.*', 'oligos.*', 'aliments', 'types', 'stades') => 'front.alim',
+            default => request()->route()?->getName(),
+        };
+    @endphp
+@endauth
 <nav aria-label="Navigation principale" class="sticky top-0 z-30 px-2 bg-white border-b border-gray-100 shadow-md shadow-gray-500 dark:bg-gray-800 dark:border-gray-700">
     <!-- Primary Navigation Menu -->
 
@@ -21,49 +44,22 @@
             @endhasrole
 
             <div class="hidden space-x-3 lg:-my-px lg:ml-4 lg:flex 2xl:space-x-8">
-                <!-- Navigation Links -->
                 @auth
-                    <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
-                        {{ ucfirst(__('menu.home')) }}
+                    @foreach ($sections as $route => $label)
+                        <x-nav-link :href="route($route)" :active="$activeSection === $route">
+                            {{ $label }}
+                        </x-nav-link>
+                    @endforeach
+                @else
+                    <x-nav-link :href="route('front.antikor')" wire:navigate :active="request()->routeIs('front.antikor')">
+                        {{ ucfirst(__('menu.who')) }}
                     </x-nav-link>
+                    @foreach (['formations' => 'formations.index', 'alim' => 'front.alim', 'repro' => 'front.reproduction'] as $label => $route)
+                        <x-nav-link :href="route($route)" :active="request()->routeIs($route)">
+                            {{ ucfirst(__('menu.'.$label)) }}
+                        </x-nav-link>
+                    @endforeach
                 @endauth
-
-                @role('antikor')
-                    <x-dropdown-perso id='aroma' :haut="'aromaliste'" :bas="[
-                        ['name' => 'produits', 'route' => 'produits'],
-                        ['name' => 'preps', 'route' => 'preparations'],
-                        ['name' => 'formapreparations', 'route' => 'formapreparations'],
-                        ['name' => 'formaproduits', 'route' => 'formaproduits'],
-                    ]"></x-dropdown-perso>
-                @endrole
-
-                @unlessrole('antikor')
-                <x-nav-link :href="route('front.antikor')" wire:navigate :active="request()->routeIs('front.antikor')">
-                    {{ ucfirst(__('menu.who')) }}
-                </x-nav-link>
-                @endunlessrole
-                <x-nav-link :href="route('formations.index')" :active="request()->routeIs('formations.index')">
-                    {{ ucfirst(__('menu.formations')) }}
-                </x-nav-link>
-
-                <x-nav-link :href="route('front.alim')" :active="request()->routeIs('front.alim')">
-                    {{ ucfirst(__('menu.alim')) }}
-                </x-nav-link>
-
-                <x-nav-link :href="route('front.reproduction')" :active="request()->routeIs('front.reproduction')">
-                    {{ ucfirst(__('menu.repro')) }}
-                </x-nav-link>
-
-                @role('webmin')
-                    <x-dropdown-perso id='admin' :haut="'admin'" :bas="[
-                        ['name' => 'users', 'route' => 'users'],
-                        ['name' => 'roles', 'route' => 'roles'],
-                        ['name' => 'permissions', 'route' => 'permissions'],
-                        ['name' => 'aliments', 'route' => 'aliments'],
-                        ['name' => 'rations', 'route' => 'rations'],
-                    ]"></x-dropdown-perso>
-                @endrole
-
             </div>
         </div>
 
@@ -103,39 +99,19 @@
                 </summary>
                 <div class="absolute inset-x-0 top-full max-h-[75vh] overflow-y-auto bg-white py-2 shadow-lg dark:bg-gray-800">
                     @auth
-                        <x-responsive-nav-link :href="route('home')">Accueil</x-responsive-nav-link>
-                        <x-responsive-nav-link :href="route('profile.edit')">Mon profil</x-responsive-nav-link>
+                        @foreach ($sections as $route => $label)
+                            <x-responsive-nav-link :href="route($route)" :active="$activeSection === $route">
+                                {{ $label }}
+                            </x-responsive-nav-link>
+                        @endforeach
                     @else
                         <x-responsive-nav-link :href="route('front.index')">Accueil</x-responsive-nav-link>
-                    @endauth
-                    @role('antikor')
-                        <p class="px-4 py-2 font-bold">Aromaliste</p>
-                        @foreach (['produits' => 'produits', 'preps' => 'preparations', 'formapreparations' => 'formapreparations', 'formaproduits' => 'formaproduits'] as $label => $route)
+                        <x-responsive-nav-link :href="route('front.antikor')">{{ __('menu.who') }}</x-responsive-nav-link>
+                        @foreach (['formations' => 'formations.index', 'alim' => 'front.alim', 'repro' => 'front.reproduction'] as $label => $route)
                             <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
                                 {{ ucfirst(__('menu.'.$label)) }}
                             </x-responsive-nav-link>
                         @endforeach
-                    @else
-                        <x-responsive-nav-link :href="route('front.antikor')">{{ __('menu.who') }}</x-responsive-nav-link>
-                    @endrole
-                    @foreach (['formations' => 'formations.index', 'alim' => 'front.alim', 'repro' => 'front.reproduction'] as $label => $route)
-                        <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
-                            {{ ucfirst(__('menu.'.$label)) }}
-                        </x-responsive-nav-link>
-                    @endforeach
-                    @role('webmin')
-                        <p class="px-4 py-2 font-bold">{{ __('menu.admin') }}</p>
-                        @foreach (['users', 'roles', 'permissions', 'aliments', 'rations'] as $route)
-                            <x-responsive-nav-link :href="route($route)" :active="request()->routeIs($route)">
-                                {{ __('menu.'.$route) }}
-                            </x-responsive-nav-link>
-                        @endforeach
-                    @endrole
-                    @auth
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="w-full px-4 py-2 text-left">{{ __('auth.Log Out') }}</button>
-                        </form>
                     @endauth
                 </div>
             </details>

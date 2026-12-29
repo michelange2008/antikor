@@ -50,21 +50,24 @@
         <div class=" p-3 mb-5 border border-y-0">
 
             <div class="flex flex-wrap gap-y-1 gap-x-3 justify-around sm:justify-between">
-                <div class="flex flex-row gap-2">
-                    <x-buttons.success-button wire:click="edit({{ $preparation->id }})">
-                        <x-icones.edit :collapse="true"></x-icones.edit> Modifier
-                    </x-buttons.success-button>
+                @role('antikor')
+                    <div class="flex flex-row gap-2">
+                        <x-buttons.success-button wire:click="edit({{ $preparation->id }})">
+                            <x-icones.edit :collapse="true"></x-icones.edit> Modifier
+                        </x-buttons.success-button>
 
-                    <button
-                        class=" btn bg-amber-800 hover:bg-amber-600 focus:ring-amber-600 active:bg-amber-900  active:ring-amber-900"
-                        wire:click="delete({{ $preparation->id }})" wire:confirm>
-                        <x-icones.del :collapse="true"></x-icones.del> Supprimer
-                    </button>
+                        <button
+                            class=" btn bg-amber-800 hover:bg-amber-600 focus:ring-amber-600 active:bg-amber-900  active:ring-amber-900"
+                            wire:click="delete({{ $preparation->id }})" wire:confirm>
+                            <x-icones.del :collapse="true"></x-icones.del> Supprimer
+                        </button>
 
-                    <x-buttons.blue-button wire:click="editComposition({{ $preparation->id }})">
-                        <x-icones.settings :collapse="true"></x-icones.settings> Changer la composition
-                    </x-buttons.blue-button>
-                </div>
+                        <x-buttons.blue-button wire:click="editComposition({{ $preparation->id }})">
+                            <x-icones.settings :collapse="true"></x-icones.settings> Changer la composition
+                        </x-buttons.blue-button>
+                    </div>
+                @endrole
+
                 <div>
                     <button
                         class = "btn bg-gray-800 hover:bg-gray-400 focus:ring-gray-600 active:bg-gray-900  active:ring-gray-900"
@@ -75,18 +78,20 @@
             </div>
         </div>
 
-        <div class="fixed left-0 z-50 top-20 p-5 w-full bg-orange-200 lg:w-1/2 lg:left-1/4" x-cloak x-show="editPrep"
-            x-transition x-cloak @click.outside="editPrep = false">
+        @role('antikor')
+            <div class="fixed left-0 z-50 top-20 p-5 w-full bg-orange-200 lg:w-1/2 lg:left-1/4" x-cloak x-show="editPrep"
+                x-transition x-cloak @click.outside="editPrep = false">
 
-            <livewire:aromaliste.preparation-edit :wire:key="'edit-'.$preparation->id" :preparation_id="$preparation->id" />
+                <livewire:aromaliste.preparation-edit :wire:key="'edit-'.$preparation->id" :preparation_id="$preparation->id" />
 
-        </div>
+            </div>
 
-        <div class="fixed z-50 top-20 w-full left-0 md:w-1/2 md:left-1/4 lg:w-1/2 lg:left-auto lg:right-20 h-screen bg-white overflow-scroll"
-            x-show="showComposition">
+            <div class="fixed z-50 top-20 w-full left-0 md:w-1/2 md:left-1/4 lg:w-1/2 lg:left-auto lg:right-20 h-screen bg-white overflow-scroll"
+                x-show="showComposition">
 
-            <livewire:aromaliste.composition :wire:key="'composition-'.$preparation->id" :preparation_id="$preparation->id" />
-        </div>
+                <livewire:aromaliste.composition :wire:key="'composition-'.$preparation->id" :preparation_id="$preparation->id" />
+            </div>
+        @endrole
 
     @endisset
 

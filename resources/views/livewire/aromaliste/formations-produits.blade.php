@@ -1,5 +1,5 @@
 <div x-data="{ showProduits: @entangle('showProduits') }">
-    <x-titres.titre>{{ $formation->name }} ({{ strtolower($formation->subname) }}) </x-titres.titre>
+    <x-titres.titre>{{ $formation?->name ?? 'Produits des formations' }} @if ($formation?->subname)({{ strtolower($formation->subname) }})@endif </x-titres.titre>
     <div x-show="!showProduits">
         <div class="flex flex-row justify-between items-center ml-3 text-sm md:text-base lg:text-lg">
             <label class="flex flex-row gap-5 items-center w-full" for="nombreStagiaires">

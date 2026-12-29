@@ -15,7 +15,12 @@
             </a>
         </div>
     </div>
-    <div class="flex flex-row justify-end">
+    <div class="flex flex-wrap items-center justify-end gap-3">
+        @hasanyrole(\App\Models\User::FOOD_EDITORS)
+            <a class="btn btn-success" href="{{ route('aliments') }}">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Gérer les aliments
+            </a>
+        @endhasanyrole
         <div 
         class="px-2 py-2 my-2 text-sm text-center text-white rounded shadow cursor-pointer md:py-3 md:px-4 hover:bg-brique-900 active:bg-brique-100 active:text-brique-900 md:text-base bg-brique-700 shadow-brique-900"
         title="Cliquer pour afficher la page des dosages"

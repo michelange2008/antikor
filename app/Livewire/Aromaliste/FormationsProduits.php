@@ -7,17 +7,17 @@ use App\Models\Phytoprep;
 use App\Models\Phytotype;
 use App\Traits\CalculQttProduits;
 use Illuminate\Database\Eloquent\Collection;
-use App\Traits\RequiresAntikor;
+use App\Traits\RequiresIntranet;
 use Livewire\Component;
 
 class FormationsProduits extends Component
 {
-    use RequiresAntikor;
+    use RequiresIntranet;
 
     use CalculQttProduits;
 
     public Collection $formations;
-    public Formation $formation;
+    public ?Formation $formation = null;
     public int $formationChoisie = 1;
     public Collection $listePreparations;
     public \Illuminate\Support\Collection $listeProduits;
@@ -29,9 +29,10 @@ class FormationsProduits extends Component
     public function mount()
     {
         $this->formations = Formation::all();
-        $this->formation = Formation::find($this->formationChoisie);
+        $this->formation = $this->formations->first();
+        $this->formationChoisie = $this->formation?->id ?? 0;
         $this->toutesPreparations = Phytoprep::all();
-        $this->listePreparations = $this->formation->preparations;
+        $this->listePreparations = $this->formation?->preparations ?? new Collection();
         $this->preparationsChoisies = $this->listePreparations;
         $this->listeProduits = $this->produitsAvecQuantite($this->preparationsChoisies, $this->nombreStagiaires)->groupBy('phytotype_id');
     }

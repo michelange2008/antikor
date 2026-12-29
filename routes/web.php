@@ -29,6 +29,7 @@ use App\Livewire\Rations;
 use App\Livewire\StadesRecoltes;
 use App\Livewire\TypesAliments;
 use App\Livewire\Users;
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -68,30 +69,36 @@ Route::redirect('/dashboard', '/intranet/home')->name('dashboard');
 
 Route::prefix('/intranet')->middleware('auth', 'verified')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::middleware('role:antikor')->group(function () {
+    Route::get('/qualite-du-lait', [HomeController::class, 'qualiteLait'])->name('qualite-lait');
+    Route::middleware('role:'.implode('|', User::FOOD_EDITORS))->group(function () {
+        Route::livewire('/aliments', Aliments::class)->name('aliments');
+        Route::livewire('/types', TypesAliments::class)->name('types');
+        Route::livewire('/stades', StadesRecoltes::class)->name('stades');
+    });
+
+    Route::middleware('role:'.implode('|', User::INTRANET_ROLES))->group(function () {
         Route::get('/aroma', [HomeController::class, 'aroma'])->name('aroma');
+        Route::livewire('/produits', Produits::class)->name('produits');
+        Route::livewire('/preparations', Preparations::class)->name('preparations');
+        Route::livewire('/formations-produits', FormationsProduits::class)->name('formaproduits');
+        Route::livewire('formation-préparations', FormationsPreparations::class)->name('formapreparations');
+    });
+
+    Route::middleware('role:antikor')->group(function () {
         // Gestion des formations
         Route::livewire('/formations/create', FormationCreate::class)->name('formations.create');
         Route::livewire('/formations/edit/{formation}', FormationEdit::class)->name('formations.edit');
 
-        Route::livewire('/produits', Produits::class)->name('produits');
-        Route::livewire('/preparations', Preparations::class)->name('preparations');
         Route::livewire('/composition/{preparation_id}', Composition::class)->name('composition');
-        Route::livewire('/formations-produits', FormationsProduits::class)->name('formaproduits');
-        Route::livewire('formation-préparations', FormationsPreparations::class)->name('formapreparations');
-
         Route::get('/preparation/composition/{preparation}', [PhytoprepController::class, 'edit'])->name('composition.edit');
         Route::post('/preparation/composition/{preparation}', [PhytoprepController::class, 'update'])->name('composition.update');
-    });
 
-    Route::group(['middleware' => ['role:webmin']], function () {
+        Route::redirect('/administrations', '/intranet/administration');
+        Route::view('/administration', 'administration')->name('administration');
         Route::livewire('/utilisateurs', Users::class)->name('users');
         Route::livewire('/roles', Roles::class)->name('roles');
         Route::livewire('/permissions', Permissions::class)->name('permissions');
-        Route::livewire('/aliments', Aliments::class )->name('aliments');
         Route::livewire('/rations', Rations::class )->name('rations');
-        Route::livewire('/types', TypesAliments::class );
-        Route::livewire('/stades', StadesRecoltes::class );
     });
 });
 

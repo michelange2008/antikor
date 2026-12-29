@@ -5,12 +5,14 @@ namespace App\Livewire;
 use App\Models\Aliment;
 use App\Models\Alstade;
 use App\Models\Altype;
-use Illuminate\Validation\Rules\Can;
+use App\Traits\RequiresFoodEditor;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class Aliments extends Component
 {
+    use RequiresFoodEditor;
+
     public $liste_aliments;
     public $altypes;
     public $alstades;
@@ -56,7 +58,7 @@ class Aliments extends Component
 
     function edit($aliment_id)
     {
-        $this->aliment= Aliment::find($aliment_id);
+        $this->aliment = Aliment::findOrFail($aliment_id);
         $this->editModal = $aliment_id;
         $this->altype_id = $this->aliment->altype_id;
         $this->nom = $this->aliment->nom;
@@ -100,9 +102,8 @@ class Aliments extends Component
 
     }
 
-    function delete($aliment_id)
+    function delete(int $aliment_id)
     {
-
         Aliment::destroy($aliment_id);
         $this->liste_aliments = Aliment::with(['altype', 'alstade'])->get();
     }

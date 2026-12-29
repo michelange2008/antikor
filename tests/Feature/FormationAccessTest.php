@@ -11,7 +11,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class FormationAccessTest extends TestCase
@@ -53,12 +52,12 @@ class FormationAccessTest extends TestCase
         $this->assertModelExists($formation);
     }
 
-    public function test_antikor_can_delete_but_cannot_administer_users(): void
+    public function test_antikor_can_delete_and_administer_users(): void
     {
         $user = User::factory()->create();
-        $user->assignRole(Role::create(['name' => 'antikor']));
+        $user->assignRole('antikor');
         $this->actingAs($user);
-        $this->get(route('users'))->assertForbidden();
+        $this->get(route('users'))->assertOk();
         $formation = $this->formation();
         Livewire::test(FormationIndex::class)
             ->assertSee('Supprimer la formation')
@@ -69,7 +68,7 @@ class FormationAccessTest extends TestCase
     public function test_edit_keeps_the_existing_icon_and_renders_an_empty_programme(): void
     {
         $user = User::factory()->create();
-        $user->assignRole(Role::create(['name' => 'antikor']));
+        $user->assignRole('antikor');
         $this->actingAs($user);
         $formation = $this->formation();
 
@@ -87,7 +86,7 @@ class FormationAccessTest extends TestCase
     public function test_creation_requires_an_icon(): void
     {
         $user = User::factory()->create();
-        $user->assignRole(Role::create(['name' => 'antikor']));
+        $user->assignRole('antikor');
         $this->actingAs($user);
 
         Livewire::test(FormationCreate::class)

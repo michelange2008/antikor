@@ -12,6 +12,10 @@
         'oligos.outil' => ['Oligoéléments et vitamines', 'Comparez les apports du minéral et les besoins en oligoéléments et vitamines selon votre atelier.'],
         'oligos.dosages' => ['Dosages des oligoéléments', 'Retrouvez les informations sur les analyses disponibles par oligoélément ou vitamine.'],
         'oligos.avertissement' => ['Limites du calcul des apports', 'Lisez les précautions d’emploi avant d’utiliser le calculateur d’oligoéléments et de vitamines.'],
+        'home' => ['Intranet', null],
+        'administration' => ['Administration', null],
+        'aroma' => ['Phytothérapie', null],
+        'qualite-lait' => ['Qualité du lait', null],
         'login' => ['Connexion', null],
         default => ['Espace personnel', null],
     };

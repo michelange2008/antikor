@@ -7,16 +7,16 @@
     <div x-show="edit != 0 " x-cloak>
         <x-aliments.edit-modal :altypes="$altypes" :alstades="$alstades" />
     </div>
-    <div class="flex flex-row justify-between">
+    <div class="flex flex-wrap justify-between">
         <div>
             <x-button-add />
         </div>
         <div>
             <x-buttons.navigate-button route="/intranet/types" libelle="Types d'aliments" fa="sliders"/>
             <x-buttons.navigate-button route="/intranet/stades" libelle="Stades de récolte" fa="sun"/>
-       </div>
+        </div>
     </div>
-    <div>
+    <div class="overflow-x-auto">
         <table class="w-full border-2">
             <thead class="text-white border-2 bg-brique-900 border-brique-900">
                 <th class="py-2">Type</th>
@@ -27,8 +27,8 @@
                 <th>P abs.</th>
                 <th>Ca total</th>
                 <th>Ca abs.</th>
-                <th>Edit</th>
-                <th>Del</th>
+                <th>Modifier</th>
+                <th>Supprimer</th>
             </thead>
             <tbody class="border-2 divide-x-2 divide-y-2 divide-gray-200">
                 @foreach ($liste_aliments as $key => $aliment)

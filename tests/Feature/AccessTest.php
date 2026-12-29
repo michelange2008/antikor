@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class AccessTest extends TestCase
@@ -33,7 +32,7 @@ class AccessTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user)->get($url)->assertForbidden();
 
-        $user->assignRole(Role::create(['name' => 'antikor']));
+        $user->assignRole('antikor');
         $this->actingAs($user)->get($url)->assertOk();
     }
 }

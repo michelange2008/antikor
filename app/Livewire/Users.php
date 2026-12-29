@@ -3,41 +3,29 @@
 namespace App\Livewire;
 
 use App\Models\User;
+use App\Traits\RequiresAntikor;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Illuminate\Support\Str;
-use Spatie\Permission\Models\Role;
 
 class Users extends Component
 {
+    use RequiresAntikor;
+
     public $users;
-    public $roles;
     public User $user;
 
     public $name = '';
     public $email = '';
-    public $rolesUser = [];
+    public string $role = 'invité';
 
     public $updateMode = false;
-
-    public function boot(): void
-    {
-        abort_unless(auth()->user()?->hasRole('webmin'), 403);
-    }
-
-    protected function roleRules(): array
-    {
-        return [
-            'rolesUser' => ['array'],
-            'rolesUser.*' => ['integer', 'distinct', 'exists:roles,id'],
-        ];
-    }
 
     function mount()
     {
         $this->users = User::with('roles')->get();
-        $this->roles = Role::all();
     }
 
     function edit(User $user)
@@ -46,13 +34,13 @@ class Users extends Component
         $this->updateMode = true;
         $this->name = $user->name;
         $this->email = $user->email;
-        $this->rolesUser = $user->roles->pluck('id')->toArray();
+        $this->role = $user->getRoleNames()->first() ?? 'invité';
     }
 
     function create()
     {
         $this->validate([
-            ...$this->roleRules(),
+            'role' => ['required', Rule::in(User::INTRANET_ROLES)],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
         ]);
@@ -63,7 +51,7 @@ class Users extends Component
                 // Colonne obligatoire et empreinte utilisée par le cookie Laravel.
                 'password' => Hash::make(Str::random(64)),
             ]);
-            $user->roles()->sync($this->rolesUser);
+            $user->syncRoles($this->role);
         });
         $this->maj();
     }
@@ -71,12 +59,18 @@ class Users extends Component
     function update()
     {
         $this->validate([
-            ...$this->roleRules(),
+            'role' => ['required', Rule::in(User::INTRANET_ROLES)],
             'name' => ['required', 'string', 'max:255'],
         ]);
+        if ($this->role !== 'antikor' && $this->user->isLastAdministrator()) {
+            $this->addError('role', 'Attribuez d’abord le rôle antikor à un autre compte.');
+
+            return;
+        }
+
         DB::transaction(function () {
             $this->user->update(['name' => $this->name]);
-            $this->user->roles()->sync($this->rolesUser);
+            $this->user->syncRoles($this->role);
         });
         $this->maj();
     }
@@ -86,20 +80,16 @@ class Users extends Component
         $this->maj();
     }
 
-    function delete($user_id)
+    function delete(User $user)
     {
-            User::destroy($user_id);
-            $this->maj();
-    }
+        if ($user->isLastAdministrator()) {
+            $this->addError('delete', 'Le dernier administrateur ne peut pas être supprimé.');
 
-    function toggleListe($id)
-    {
-        if (in_array($id, $this->rolesUser)) {
-            array_splice($this->rolesUser, array_search($id, $this->rolesUser), 1);
-        } else {
-            array_push($this->rolesUser, $id);
+            return;
         }
 
+        $user->delete();
+        $this->maj();
     }
 
     function maj()
@@ -107,7 +97,7 @@ class Users extends Component
         $this->name='';
         $this->email = '';
         $this->updateMode = false;
-        $this->rolesUser = [];
+        $this->role = 'invité';
         $this->users = User::with('roles')->get();
     }
 

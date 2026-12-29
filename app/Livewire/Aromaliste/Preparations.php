@@ -5,14 +5,14 @@ namespace App\Livewire\Aromaliste;
 use App\Models\Phytoprep;
 use App\Models\Phytotype;
 use Livewire\Attributes\Validate;
-use App\Traits\RequiresAntikor;
+use App\Traits\RequiresIntranet;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\On;
 
 class Preparations extends Component
 {
-    use RequiresAntikor;
+    use RequiresIntranet;
 
     use WithFileUploads;
 
@@ -49,6 +49,7 @@ class Preparations extends Component
 
     public function create()
     {
+        $this->requireAdmin();
         $this->validate();
         if ($this->icone == null) {
             $file_name = $this->icone_name;
@@ -72,6 +73,7 @@ class Preparations extends Component
 
     public function delete($preparation_id)
     {
+        $this->requireAdmin();
         $prep = Phytoprep::find($preparation_id);
         $prep->produits()->detach();
         $prep->delete();
@@ -92,12 +94,14 @@ class Preparations extends Component
 
     function edit($preparation_id)
     {
+        $this->requireAdmin();
         $this->editPrep = true;
         $this->dispatch('preparation_edited', preparation_id: $preparation_id);    
     }
 
     public function editComposition($preparation_id)
     {
+        $this->requireAdmin();
         $this->dispatch('composition_edited', preparation_id: $preparation_id);
         $this->showComposition = $preparation_id;
     }

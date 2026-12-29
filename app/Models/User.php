@@ -15,6 +15,14 @@ class User extends Authenticatable implements PasskeyUser
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles, PasskeyAuthenticatable;
 
+    public const INTRANET_ROLES = ['invité', 'fevec', 'antikor'];
+    public const FOOD_EDITORS = ['antikor', 'fevec'];
+
+    public function isLastAdministrator(): bool
+    {
+        return $this->hasRole('antikor') && ! self::role('antikor')->whereKeyNot($this->id)->exists();
+    }
+
     /**
      * The attributes that are mass assignable.
      *

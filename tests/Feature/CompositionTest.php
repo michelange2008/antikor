@@ -8,7 +8,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class CompositionTest extends TestCase
@@ -21,7 +20,7 @@ class CompositionTest extends TestCase
     {
         parent::setUp();
         $user = User::factory()->create();
-        $user->assignRole(Role::create(['name' => 'antikor']));
+        $user->assignRole('antikor');
         $this->actingAs($user);
         DB::table('phytotypes')->insert([
             'id' => 1, 'name' => 'Type', 'abbreviation' => 'T', 'icone' => 'type.svg', 'couleur' => 'red',

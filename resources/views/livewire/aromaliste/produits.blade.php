@@ -17,10 +17,12 @@
 
                 </div>
 
-                <x-buttons.success-round x-on:click="create = !create">Ajouter</x-buttons.success-round>
-                <div class="z-50" x-show="create" x-cloak @click.outside="create = false" @keyup.escape.window="create = false">
-                    @include('livewire.aromaliste.produit-create')
-                </div>
+                @role('antikor')
+                    <x-buttons.success-round x-on:click="create = !create">Ajouter</x-buttons.success-round>
+                    <div class="z-50" x-show="create" x-cloak @click.outside="create = false" @keyup.escape.window="create = false">
+                        @include('livewire.aromaliste.produit-create')
+                    </div>
+                @endrole
 
             </div>
 
@@ -65,17 +67,22 @@
                                 </p>
                             </div>
 
-                            <button class="flex flex-row px-3 py-1 ml-3 bg-gray-300 shadow hover:bg-gray-100"
-                                wire:click="edit({{ $produit->id }})">
-                                <img class="mx-1 w-6" src="{{ url('storage/img/fonticone/edit.svg') }}" alt="Editer">
-                            </button>
+                            @role('antikor')
+                                <button class="flex flex-row px-3 py-1 ml-3 bg-gray-300 shadow hover:bg-gray-100"
+                                    wire:click="edit({{ $produit->id }})">
+                                    <img class="mx-1 w-6" src="{{ url('storage/img/fonticone/edit.svg') }}" alt="Editer">
+                                </button>
+                            @endrole
+
                         </div>
-                        <div class="absolute top-14 z-50 self-center w-full" 
-                        x-show="editId == {{ $produit->id }}" 
-                        x-cloak @click.outside="editId = 0"
-                        @keyup.escape.window="editId = 0" >
-                            @include('livewire.aromaliste.produits-form')
-                        </div>
+                        @role('antikor')
+                            <div class="absolute top-14 z-50 self-center w-full"
+                            x-show="editId == {{ $produit->id }}"
+                            x-cloak @click.outside="editId = 0"
+                            @keyup.escape.window="editId = 0" >
+                                @include('livewire.aromaliste.produits-form')
+                            </div>
+                        @endrole
 
                     </li>
                 @endforeach

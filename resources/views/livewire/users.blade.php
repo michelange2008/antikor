@@ -2,6 +2,7 @@
 
     <x-titres.titre icone="public.svg">Utilisateurs</x-titres.titre>
 
+    <x-forms.input-error :messages="$errors->get('delete')" class="mt-2" />
     <div class="grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-4">
         <div class="min-w-0">
             @foreach ($users as $user)
@@ -58,9 +59,9 @@
                         <x-forms.input-text-save id="nouveau_email" name="Email (non modifiable)" :model="'email'"
                             :disabled="true" />
 
-                        <x-toggle-liste :items="$roles" :liste="$rolesUser" titre="Roles" />
+                        <x-user-role />
 
-                        <div x-on:click = " el = -1 ">
+                        <div x-on:click="el = -1">
                             <x-buttons.success-button><i class="fa-solid fa-square-pen"></i> Mettre à
                                 jour</x-buttons.success-button>
                         </div>
@@ -71,7 +72,7 @@
                     <form wire:submit="create">
                         <x-forms.input-text-save id="nouveau" name="Nom" :model="'name'" />
                         <x-forms.input-email-save id="nouveau_email" name="Email" :model="'email'" />
-                        <x-toggle-liste :items="$roles" :liste="$rolesUser" titre="Roles" />
+                        <x-user-role />
 
                         <x-buttons.success-button><i class="fa-solid fa-square-plus"></i>
                             Enregistrer</x-buttons.success-button>

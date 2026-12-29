@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Traits\RequiresAntikor;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
 use Spatie\Permission\Models\Permission;
@@ -9,6 +10,8 @@ use Spatie\Permission\Models\Role;
 
 class Permissions extends Component
 {
+    use RequiresAntikor;
+
     public $permissions;
 
     public $id = '';

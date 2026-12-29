@@ -50,6 +50,10 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->isLastAdministrator()) {
+            return back()->withErrors(['confirmation' => 'Attribuez d’abord le rôle antikor à un autre compte.'], 'userDeletion');
+        }
+
         Auth::logout();
 
         $user->delete();

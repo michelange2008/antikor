@@ -4,6 +4,8 @@
         <x-buttons.navigate-button route="/intranet/aliments" libelle="Retour aux aliments" fa="rotate-left"/>
     </div>
 
+    <x-forms.input-error :messages="$errors->all()" class="my-2" />
+    <form id="new-item" wire:submit="store"></form>
     <table class="w-full">
         <thead class="text-white bg-brique-900">
             @foreach ($libelles as $libelle)
@@ -20,7 +22,7 @@
                             x-show="editMode == {{ $stade->id }}" type="text" wire:model="editItem.nom">
                     </td>
 
-                    <td class="p-2 text-center border border-gray-400">{{ $stade->aliments->count() }}</td>
+                    <td class="p-2 text-center border border-gray-400">{{ $stade->aliments_count }}</td>
 
                     <td class="p-2 text-center border border-gray-400">
                         <i x-show="editMode != {{ $stade->id }}"
@@ -31,30 +33,28 @@
                     </td>
 
                     <td class="p-2 text-center border border-gray-400">
-                        @if ($stade->aliments->count() == 0)
+                        @if ($stade->aliments_count == 0)
                             <i class="text-brique-700 fa-solid fa-trash" wire:click="destroy({{ $stade->id }})"
-                                wire:confirm="Etes-vous sûr.e.s"></i>
+                                wire:confirm="Confirmer la suppression ?"></i>
                         @endif
                     </td>
                 </tr>
             @endforeach
-            <form wire:submit="store()">
                 <tr>
                     <td class="text-center border border-gray-500">
                         <input
                             class="block px-1 mt-0 w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-black"
-                            type="text" wire:model="nouvelItem.nom" placeholder="Nom du nouveau stade" required>
+                            type="text" form="new-item" wire:model="nouvelItem.nom" placeholder="Nom du nouveau stade" required>
                     </td>
 
                     <td class="text-center border border-gray-500"></td>
                     <td class="text-center border border-gray-500 text-vert">
-                        <button type="submit">
+                        <button type="submit" form="new-item" aria-label="Ajouter">
                             <i class="fa-solid fa-square-plus"></i>
+                        </button>
                     </td>
-                    </button>
                     <td class="text-center border border-gray-500"></td>
                 </tr>
-            </form>
         </tbody>
     </table>
 </div>

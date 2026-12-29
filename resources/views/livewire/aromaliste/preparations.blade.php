@@ -3,7 +3,9 @@
     <x-titres.titre :class="'my-5'" :icone="$icone_titre">{{ __('titres.' . $texte_titre) }}</x-titre>
         <x-flash></x-flash>
 
-        @include('livewire.aromaliste.preparation-create')
+        @role('antikor')
+            @include('livewire.aromaliste.preparation-create')
+        @endrole
 
         @foreach ($preparations as $prep)
             <li class="flex relative flex-row gap-3 items-center p-3 mb-1 border border-gray-300 cursor-pointer hover:bg-gray-300"

@@ -6,7 +6,6 @@ use App\Livewire\Users;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -26,20 +25,19 @@ class RegistrationTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_only_webmin_can_create_accounts(): void
+    public function test_only_antikor_can_create_accounts(): void
     {
         $admin = User::factory()->create();
         $this->actingAs($admin);
         Livewire::test(Users::class)->assertForbidden();
 
-        $admin->assignRole(Role::create(['name' => 'webmin']));
-        $role = Role::create(['name' => 'antikor']);
+        $admin->assignRole('antikor');
         $this->get(route('users'))->assertOk();
         Livewire::test(Users::class)
             ->set('name', 'Test')
             ->set('email', 'test@example.com')
             ->assertDontSee('Mot de passe')
-            ->set('rolesUser', [$role->id])
+            ->set('role', 'antikor')
             ->call('create')->assertHasNoErrors();
 
         $created = User::where('email', 'test@example.com')->sole();

@@ -3,7 +3,7 @@ Site d'Antikor - La SCOP de vétérinaires
 
 ## Connexion à l’intranet
 
-Les administrateurs ayant le rôle `webmin` créent les comptes depuis l’intranet avec un nom, une adresse électronique et les rôles nécessaires. L’inscription publique reste fermée.
+Les administrateurs ayant le rôle `antikor` créent les comptes depuis l’intranet avec un nom, une adresse électronique et un rôle unique. Le rôle `antikor` donne tous les droits d’administration. Le rôle `invité`, sélectionné par défaut, permet la consultation et les calculs sans modifier les données partagées. Le rôle `fevec` permet en plus de créer, modifier et supprimer les aliments, leurs types et les stades de récolte depuis **Alimentation → Gérer les aliments**. Un type ou un stade ne peut être supprimé que si aucun aliment ne l’utilise. L’inscription publique reste fermée.
 
 - **Lien par courriel** — saisir l’adresse du compte et ouvrir le dernier lien reçu sur un appareil personnel. La connexion ouvre directement l’accueil de l’intranet et reste mémorisée pendant 90 jours. Le lien est valable dix minutes et utilisable une fois. Les simples requêtes de prévisualisation ne le consomment pas. Sans JavaScript, utiliser le bouton de connexion. Une confirmation d’identité en cours de session ramène à l’opération demandée sans renouveler la mémorisation.
 - **Clé d’accès** — après une première connexion, aller dans **Profil → Gérer mes clés d’accès** et enregistrer une clé. Pour mémoriser l’appareil, cocher la case avant d’utiliser la clé. Sous Firefox pour Linux sur ordinateur, la connexion et l’ajout de clé sont masqués. La révocation reste disponible.
@@ -12,7 +12,7 @@ Les administrateurs ayant le rôle `webmin` créent les comptes depuis l’intra
 
 ### Récupération administrative sans messagerie
 
-Depuis un terminal privé sur le serveur qui héberge le site, se placer à la racine du projet et remplacer l’adresse ci-dessous par celle d’un compte `webmin` existant.
+Depuis un terminal privé sur le serveur qui héberge le site, se placer à la racine du projet et remplacer l’adresse ci-dessous par celle d’un compte `antikor` existant.
 
 ```sh
 php artisan antikor:secours admin@example.org

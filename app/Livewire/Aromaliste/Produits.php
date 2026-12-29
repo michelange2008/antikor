@@ -6,13 +6,13 @@ use App\Models\Phytoproduit;
 use App\Models\Phytotype;
 use App\Models\Phytounite;
 use Livewire\Attributes\Validate;
-use App\Traits\RequiresAntikor;
+use App\Traits\RequiresIntranet;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Produits extends Component
 {
-    use RequiresAntikor;
+    use RequiresIntranet;
 
     use WithPagination;
 
@@ -49,6 +49,7 @@ class Produits extends Component
 
     public function save()
     {
+        $this->requireAdmin();
         $this->validate();
         Phytoproduit::create(
             $this->only(['name', 'phytotype_id', 'phytounite_id'])
@@ -58,6 +59,7 @@ class Produits extends Component
 
     public function edit(int $id)
     {
+        $this->requireAdmin();
         // Si on est déjà en mode édition: fermeture de la fenêtre d'édition
         if ($this->editId != 0) {
             $this->close();
@@ -73,6 +75,7 @@ class Produits extends Component
 
     public function update()
     {
+        $this->requireAdmin();
         $this->validate();
         Phytoproduit::where('id', $this->editId)
                     ->update([
@@ -85,6 +88,7 @@ class Produits extends Component
 
     public function destroy($produit_id)
     {
+        $this->requireAdmin();
         Phytoproduit::destroy($produit_id);
         $this->resetSearch();
         $this->maj();

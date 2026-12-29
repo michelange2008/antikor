@@ -8,7 +8,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class AdminRecoveryTest extends TestCase
@@ -18,7 +17,7 @@ class AdminRecoveryTest extends TestCase
     private function admin(): User
     {
         $admin = User::factory()->create();
-        $admin->assignRole(Role::create(['name' => 'webmin']));
+        $admin->assignRole('antikor');
 
         return $admin;
     }
@@ -68,7 +67,7 @@ class AdminRecoveryTest extends TestCase
         $this->travel(11)->minutes();
         $this->get($url)->assertRedirect(route('login'));
         $url = $this->issue($admin);
-        $admin->removeRole('webmin');
+        $admin->removeRole('antikor');
         $this->post(route('login.link.confirm'), [
             'id' => (string) $admin->id, 'token' => basename($url),
         ])->assertSessionHasErrors('link_email');

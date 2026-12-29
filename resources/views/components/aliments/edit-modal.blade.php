@@ -1,6 +1,6 @@
-<div class="flex fixed top-0 justify-center w-screen h-screen bg-gray-300/50">
+<div class="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-gray-300/50 p-3">
 
-    <div class="p-5 m-auto w-1/3 bg-brique-300">
+    <div class="p-5 m-auto w-full max-w-lg bg-brique-300">
         <form wire:submit="store">
 
             <h3 class="p-3 my-2 text-center text-white h3 bg-brique-900">Modifier l'aliment</h3>
