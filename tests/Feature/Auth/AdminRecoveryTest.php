@@ -49,7 +49,7 @@ class AdminRecoveryTest extends TestCase
         $url = $this->issue($admin);
         $this->get($first)->assertRedirect(route('login'));
         app(LoginLinks::class)->issue($admin);
-        $this->get($url)->assertOk()->assertDontSee('remember_me');
+        $this->get($url)->assertOk()->assertDontSee('remember_me')->assertDontSee('requestSubmit()')->assertSee('Confirmer la connexion');
         $data = ['id' => (string) $admin->id, 'token' => basename($url), 'remember' => true];
         $this->post(route('login.link.confirm'), $data)->assertRedirect(route('home'))
             ->assertCookieMissing(Auth::guard('web')->getRecallerName());

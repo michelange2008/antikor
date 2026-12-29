@@ -13,7 +13,7 @@
             </div>
             <x-buttons.success-button class="w-full">Recevoir un lien de connexion</x-buttons.success-button>
         </form>
-        <p class="mt-2 text-sm text-gray-600">Vous pourrez rester connecté pendant 90 jours sur l’appareil où vous ouvrirez le lien.</p>
+        <p class="mt-2 text-sm text-gray-600">Le lien vous connecte automatiquement pour 90 jours. Ouvrez-le sur un appareil personnel.</p>
 
         @passkeyBrowser
             <div data-passkey data-origin="{{ config('passkeys.allowed_origins.0') }}"

@@ -78,12 +78,12 @@ class PasskeysTest extends TestCase
         $this->assertGuest();
     }
 
-    private function loginByLink(User $user, bool $remember = false)
+    private function loginByLink(User $user)
     {
         $url = app(LoginLinks::class)->issue($user);
 
         return $this->post(route('login.link.confirm'), [
-            'id' => (string) $user->id, 'token' => basename($url), 'remember' => $remember,
+            'id' => (string) $user->id, 'token' => basename($url),
         ]);
     }
 
@@ -91,7 +91,7 @@ class PasskeysTest extends TestCase
     {
         $user = User::factory()->create();
         $name = Auth::guard('web')->getRecallerName();
-        $cookie = $this->loginByLink($user, true)->getCookie($name);
+        $cookie = $this->loginByLink($user)->getCookie($name);
 
         app('cookie')->flushQueuedCookies();
         $this->withCookie($name, $cookie->getValue())->post('/logout')
@@ -107,7 +107,7 @@ class PasskeysTest extends TestCase
         $user = User::factory()->create();
         $name = Auth::guard('web')->getRecallerName();
         $expires = now()->addDays(90)->timestamp;
-        $response = $this->loginByLink($user, true)->assertSessionHas('auth.expires', $expires);
+        $response = $this->loginByLink($user)->assertSessionHas('auth.expires', $expires);
 
         $cookie = $response->getCookie($name);
         $this->assertSame($expires, $cookie->getExpiresTime());

@@ -32,7 +32,9 @@ class LoginLinkTest extends TestCase
     private function credentials(string $url): array
     {
         $page = $this->get($url)->assertOk()->assertHeader('Referrer-Policy', 'no-referrer')
-            ->assertDontSee('matomo')->assertSee('Confirmer la connexion');
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertDontSee('matomo')->assertDontSee('remember_me')
+            ->assertDontSee('Confirmer la connexion')->assertSee('requestSubmit()');
         $this->assertGuest();
 
         return ['id' => (string) $page->viewData('user')->id, 'token' => $page->viewData('token')];
@@ -60,7 +62,7 @@ class LoginLinkTest extends TestCase
         session()->flush();
         $data = $this->credentials($url);
         $this->post(route('login.link.confirm'), $data)->assertRedirect(RouteServiceProvider::HOME)
-            ->assertCookieMissing(Auth::guard('web')->getRecallerName())
+            ->assertCookie(Auth::guard('web')->getRecallerName())
             ->assertSessionHas('auth.password_confirmed_at');
         $this->assertAuthenticatedAs($user);
         $this->post('/logout');
@@ -68,12 +70,14 @@ class LoginLinkTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_email_login_can_remember_the_device_for_ninety_days(): void
+    public function test_email_login_always_opens_home_and_remembers_the_device_for_ninety_days(): void
     {
         $this->freezeSecond();
         $user = User::factory()->create();
         $data = $this->credentials($this->requestLink($user));
-        $response = $this->post(route('login.link.confirm'), $data + ['remember' => 'on'])
+        $response = $this->withSession(['url.intended' => route('profile.edit')])
+            ->post(route('login.link.confirm'), $data)
+            ->assertRedirect(route('home'))->assertSessionMissing('url.intended')
             ->assertSessionHas('auth.expires', now()->addDays(90)->timestamp);
         $this->assertAuthenticatedAs($user);
         $this->assertSame(now()->addDays(90)->timestamp,

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Notifications\LoginLink;
-use App\Providers\RouteServiceProvider;
 use App\Services\LoginLinks;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -68,11 +67,12 @@ class LoginLinkController extends Controller
             return $this->invalid($request);
         }
 
-        // Les aperçus automatiques du courriel ne consomment pas le lien.
+        // Un simple GET ou HEAD de prévisualisation ne consomme pas le lien.
         $recovery = $this->links->isRecovery($token);
 
         return response()->view('auth.login-link', compact('user', 'token', 'recovery'))
             ->header('Referrer-Policy', 'no-referrer')
+            ->header('X-Frame-Options', 'DENY')
             ->header('Cache-Control', 'no-store, private');
     }
 
@@ -98,14 +98,20 @@ class LoginLinkController extends Controller
 
         $confirming = $request->user() !== null;
         if (! $confirming) {
-            Auth::guard('web')->login($user, ! $recovery && $request->boolean('remember'));
+            Auth::guard('web')->login($user, ! $recovery);
         }
 
         $request->session()->regenerate(true);
         // Laravel et le module Passkeys utilisent ce marqueur de vérification récente.
         $request->session()->passwordConfirmed();
 
-        return redirect()->intended($confirming ? route('profile.edit') : RouteServiceProvider::HOME);
+        if ($confirming) {
+            return redirect()->intended(route('profile.edit'));
+        }
+
+        $request->session()->forget('url.intended');
+
+        return to_route('home');
     }
 
     private function invalid(Request $request): RedirectResponse

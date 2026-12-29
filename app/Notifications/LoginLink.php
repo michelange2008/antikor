@@ -20,7 +20,7 @@ class LoginLink extends Notification
         return (new MailMessage)
             ->subject('Votre connexion à Antikor')
             ->greeting('Bonjour,')
-            ->line('Pour accéder à votre compte ou confirmer votre identité, ouvrez ce lien dans votre navigateur.')
+            ->line('Ouvrez ce lien sur un appareil personnel. Toute nouvelle connexion sera mémorisée pendant 90 jours.')
             ->action('Continuer vers Antikor', $this->url)
             ->line('Ce lien personnel est valable '.LoginLinks::MINUTES.' minutes et utilisable une seule fois. Seul le dernier lien envoyé fonctionne.')
             ->line('Ne transmettez ce courriel à personne. Si vous n’avez pas demandé ce lien, ignorez ce message.')
